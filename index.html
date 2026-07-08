@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <title>GAURAV INSTITUTE BILASPUR (C.G.)</title>
+  <script>
+    tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              charcoal: '#062f2a',
+              copper: '#0f5a4c',
+              amberlux: '#d8b86a',
+              cream: '#fffaf0'
+            },
+            boxShadow: {
+              glow: '0 24px 90px rgba(15,90,76,.24)',
+              copper: '0 18px 55px rgba(216,184,106,.18)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --charcoal: #052f2a;
+      --charcoal-2: #0b433a;
+      --copper: #0f5a4c;
+      --amber: #d8b86a;
+      --cream: #fffaf0;
+      --muted: #b9d0c5;
+      --glass: rgba(255, 250, 240, .095);
+      --line: rgba(255, 250, 240, .18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 2%, rgba(216, 184, 106, .22), transparent 31rem),
+        radial-gradient(circle at 92% 18%, rgba(15, 90, 76, .34), transparent 36rem),
+        linear-gradient(135deg, #031d1a 0%, #07362f 48%, #021511 100%);
+      color: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255, 250, 240, .034) 0 1px, transparent 1px 88px),
+        repeating-linear-gradient(0deg, rgba(255, 250, 240, .026) 0 1px, transparent 1px 88px);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.22));
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(3,29,26,.18), rgba(3,29,26,.86));
+    }
+
+    button, a, input, select, textarea {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body, a, button, input, select, textarea {
+      cursor: default !important;
+    }
+
+    .glass {
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(255,250,240,.14), rgba(255,250,240,.055));
+      box-shadow: 0 24px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .soft-line {
+      border-color: rgba(255, 250, 240, .14);
+    }
+
+    .luxury-button {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .luxury-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,.22), transparent 34%, rgba(255,255,255,.13));
+      transform: translateX(-100%);
+      transition: transform .55s ease, opacity .55s ease;
+    }
+
+    .luxury-button:hover::before {
+      opacity: 1;
+      transform: translateX(100%);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .keyword-strip {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    .keyword-strip:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    .mosaic {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    @media (min-width: 768px) {
+      .mosaic {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-auto-rows: minmax(136px, 1fr);
+      }
+
+      .mosaic .tile-featured {
+        grid-column: span 3;
+        grid-row: span 2;
+      }
+
+      .mosaic .tile-wide {
+        grid-column: span 2;
+      }
+    }
+
+    .mosaic img {
+      aspect-ratio: 1 / 1;
+    }
+
+    .mosaic .tile-featured img {
+      aspect-ratio: 4 / 3;
+    }
+
+    @media (min-width: 768px) {
+      .mosaic img,
+      .mosaic .tile-featured img {
+        aspect-ratio: auto;
+        height: 100%;
+      }
+    }
+
+    .modal-open {
+      overflow: hidden;
+    }
+
+    .field {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 248, 236, .18);
+      background: rgba(2, 21, 17, .44);
+      color: var(--cream);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .field:focus {
+      border-color: rgba(216, 184, 106, .72);
+      box-shadow: 0 0 0 4px rgba(216, 184, 106, .13);
+      background: rgba(2, 21, 17, .62);
+    }
+
+    .field::placeholder {
+      color: rgba(185, 208, 197, .72);
+    }
+
+    .text-cream { color: var(--cream) !important; }
+    .text-charcoal { color: #052f2a !important; }
+    .text-amber-100 { color: #e7fff5 !important; }
+    .text-amber-200, .text-amber-200\/90 { color: #e8d28b !important; }
+    .bg-amber-200 { background-color: #f2dfaa !important; }
+    .bg-amber-600 { background-color: #0f5a4c !important; color: var(--cream) !important; }
+    .border-amber-200\/15 { border-color: rgba(216, 184, 106, .15) !important; }
+    .border-amber-200\/20 { border-color: rgba(216, 184, 106, .2) !important; }
+    .border-amber-200\/25 { border-color: rgba(216, 184, 106, .25) !important; }
+    .border-amber-200\/30 { border-color: rgba(216, 184, 106, .3) !important; }
+    .border-amber-200\/35 { border-color: rgba(216, 184, 106, .35) !important; }
+    .bg-amber-200\/10 { background-color: rgba(216, 184, 106, .1) !important; }
+    .bg-amber-200\/12 { background-color: rgba(216, 184, 106, .12) !important; }
+    .bg-amber-200\/\[\.07\] { background-color: rgba(216, 184, 106, .07) !important; }
+    .from-amber-200 {
+      --tw-gradient-from: #f2dfaa var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: rgba(242, 223, 170, 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+    .from-amber-200\/14 {
+      --tw-gradient-from: rgba(216, 184, 106, .14) var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: rgba(216, 184, 106, 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+    .from-amber-300\/18 {
+      --tw-gradient-from: rgba(216, 184, 106, .18) var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: rgba(216, 184, 106, 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+    .via-amber-400 {
+      --tw-gradient-to: rgba(216, 184, 106, 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), #d8b86a var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+    }
+    .to-copper {
+      --tw-gradient-to: #0f5a4c var(--tw-gradient-to-position) !important;
+    }
+    .to-copper\/10 {
+      --tw-gradient-to: rgba(15, 90, 76, .1) var(--tw-gradient-to-position) !important;
+    }
+    .to-copper\/12 {
+      --tw-gradient-to: rgba(15, 90, 76, .12) var(--tw-gradient-to-position) !important;
+    }
+    .shadow-copper {
+      box-shadow: 0 18px 55px rgba(216, 184, 106, .18), 0 0 0 1px rgba(255, 250, 240, .08) !important;
+    }
+    .brand-logo {
+      background: #fffaf0;
+      object-fit: contain;
+      padding: .12rem;
+    }
+    .site-header {
+      background: rgba(5, 47, 42, .78);
+    }
+    .director-caption {
+      background: rgba(5, 47, 42, .72);
+    }
+
+    /* Clean Apple/Nike-inspired brand reset */
+    :root {
+      color-scheme: light;
+      --charcoal: #07110f;
+      --charcoal-2: #062b25;
+      --copper: #013f32;
+      --amber: #c8a74f;
+      --cream: #fbf7ee;
+      --muted: #65736e;
+      --line: rgba(7, 17, 15, .1);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 78% 0%, rgba(1, 63, 50, .09), transparent 28rem),
+        linear-gradient(180deg, #fffdf7 0%, #f7f1e6 48%, #eef5ee 100%);
+      color: #07110f;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(rgba(7,17,15,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(7,17,15,.035) 1px, transparent 1px);
+      background-size: 92px 92px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.32), rgba(0,0,0,.04));
+    }
+
+    body::after {
+      display: none;
+    }
+
+    .glass {
+      border: 1px solid rgba(7, 17, 15, .09);
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 12px 34px rgba(7, 17, 15, .06);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .site-header {
+      background: rgba(255, 253, 247, .78);
+      border-color: rgba(7, 17, 15, .08) !important;
+    }
+
+    .director-caption {
+      background: rgba(255, 255, 255, .82);
+      color: #07110f;
+    }
+
+    #about.hero-no-image {
+      max-width: 980px;
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .brand-logo {
+      background: #fffdf7;
+      border: 1px solid rgba(7, 17, 15, .08);
+      padding: .1rem;
+    }
+
+    .field {
+      border-color: rgba(7, 17, 15, .12);
+      background: rgba(255, 255, 255, .86);
+      color: #07110f;
+    }
+
+    .field:focus {
+      border-color: rgba(1, 63, 50, .45);
+      box-shadow: 0 0 0 4px rgba(1, 63, 50, .1);
+      background: #fff;
+    }
+
+    .field::placeholder {
+      color: rgba(101, 115, 110, .72);
+    }
+
+    .text-cream,
+    .text-stone-100,
+    .text-stone-200 {
+      color: #07110f !important;
+    }
+
+    .text-stone-300,
+    .text-stone-400,
+    .text-stone-500 {
+      color: #65736e !important;
+    }
+
+    .text-amber-100,
+    .text-amber-200,
+    .text-amber-200\/90 {
+      color: #013f32 !important;
+    }
+
+    .text-charcoal {
+      color: #fffdf7 !important;
+    }
+
+    .bg-amber-200,
+    .bg-amber-600,
+    .bg-gradient-to-r.from-amber-200,
+    .bg-gradient-to-r.from-amber-200.via-amber-400 {
+      background: #013f32 !important;
+      color: #fffdf7 !important;
+    }
+
+    .border-amber-200\/15,
+    .border-amber-200\/20,
+    .border-amber-200\/25,
+    .border-amber-200\/30,
+    .border-amber-200\/35 {
+      border-color: rgba(6, 72, 63, .18) !important;
+    }
+
+    .bg-amber-200\/10,
+    .bg-amber-200\/12,
+    .bg-amber-200\/\[\.07\],
+    .bg-white\/10,
+    .bg-white\/\[\.06\],
+    .bg-black\/12,
+    .bg-black\/14,
+    .bg-black\/16,
+    .bg-black\/18,
+    .bg-black\/20 {
+      background-color: rgba(255, 255, 255, .62) !important;
+    }
+
+    .from-amber-200\/14,
+    .from-amber-300\/18 {
+      --tw-gradient-from: rgba(255, 255, 255, .8) var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: rgba(255, 255, 255, 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+
+    .to-copper\/10,
+    .to-copper\/12 {
+      --tw-gradient-to: rgba(6, 72, 63, .08) var(--tw-gradient-to-position) !important;
+    }
+
+    .shadow-copper,
+    .shadow-glow {
+      box-shadow: 0 12px 34px rgba(7, 17, 15, .06) !important;
+    }
+
+    .luxury-button::before {
+      background: linear-gradient(120deg, rgba(255,255,255,.16), transparent 35%, rgba(255,255,255,.16));
+    }
+
+    header a,
+    header button,
+    nav a {
+      color: #07110f !important;
+    }
+
+    header .bg-amber-200,
+    header [data-open-inquiry] {
+      color: #fffdf7 !important;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .keyword-strip {
+      animation: none;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .backdrop-blur-2xl,
+    .backdrop-blur-3xl,
+    .backdrop-blur-xl {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    try {
+      if (window.top !== window.self) {
+        window.top.location = window.self.location.href;
+      }
+    } catch (error) {
+      /* Cross-origin frames may block top navigation; the CSP/meta policy still gives best-effort protection. */
+    }
+  </script>
+
+  <noscript>
+    <div class="fixed inset-x-0 top-0 z-[100] bg-amber-600 px-4 py-3 text-center text-sm font-semibold text-black">
+      JavaScript is required for booking, WhatsApp leads, and the one-time entry gate.
+    </div>
+  </noscript>
+
+  <div id="entryGate" class="fixed inset-0 z-[90] hidden overflow-y-auto bg-[#100d0a]/95 px-4 py-8 backdrop-blur-2xl">
+    <div class="mx-auto flex min-h-full max-w-5xl items-center justify-center">
+      <div class="grid w-full gap-6 rounded-[2rem] border border-white/15 bg-white/[.08] p-5 shadow-glow backdrop-blur-3xl md:grid-cols-[1.05fr_.95fr] md:p-8">
+        <div class="flex flex-col justify-between gap-8 rounded-[1.5rem] bg-gradient-to-br from-amber-300/18 via-white/[.06] to-copper/10 p-6">
+          <div>
+            <img id="gateLogo" class="brand-logo mb-7 h-16 w-16 rounded-2xl shadow-copper" alt="Gaurav Institute logo">
+            <p class="text-xs font-semibold uppercase tracking-[.34em] text-amber-200/90">One time student access</p>
+            <h1 class="mt-4 text-3xl font-semibold tracking-tight text-cream sm:text-5xl">Welcome to GAURAV INSTITUTE BILASPUR (C.G.)</h1>
+            <p class="mt-4 max-w-xl text-base leading-7 text-stone-300">Enter your name and mobile number once. The browser remembers your access so the gate stays out of your way on future visits.</p>
+          </div>
+        </div>
+        <form id="gateForm" class="glass rounded-[1.5rem] p-5 md:p-7">
+          <h2 class="text-2xl font-semibold tracking-tight">Unlock the website</h2>
+          <p class="mt-2 text-sm leading-6 text-stone-300">Quick first-visit access for students and parents.</p>
+          <div class="mt-7 space-y-4">
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-stone-200">Name</span>
+              <input id="gateName" class="field min-h-12 px-4" autocomplete="name" required placeholder="Your full name">
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-stone-200">Contact number</span>
+              <input id="gateMobile" class="field min-h-12 px-4" autocomplete="tel" inputmode="numeric" required placeholder="10 digit mobile number">
+            </label>
+          </div>
+          <p id="gateMessage" class="mt-4 min-h-5 text-sm text-amber-100"></p>
+          <button type="submit" class="luxury-button mt-3 min-h-12 w-full rounded-2xl bg-gradient-to-r from-amber-200 via-amber-400 to-copper px-5 py-3 font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Continue</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header sticky top-0 z-50 border-b border-white/10 backdrop-blur-2xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#about" class="flex min-w-0 items-center gap-3" aria-label="GAURAV INSTITUTE BILASPUR home">
+        <img id="brandLogo" class="brand-logo h-11 w-11 shrink-0 rounded-2xl shadow-copper" alt="Gaurav Institute logo">
+        <span class="text-[11px] font-bold uppercase leading-tight tracking-[.16em] text-cream sm:text-sm">GAURAV INSTITUTE BILASPUR (C.G.)</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-stone-300 lg:flex" aria-label="Primary navigation">
+        <a class="transition hover:text-amber-200" href="#gallery">Gallery</a>
+        <a class="transition hover:text-amber-200" href="#courses">Courses</a>
+        <a class="transition hover:text-amber-200" href="#demo">Demo</a>
+        <a class="transition hover:text-amber-200" href="#reviews">Reviews</a>
+        <a class="transition hover:text-amber-200" href="#contact">Contact</a>
+      </nav>
+      <div class="hidden items-center gap-3 md:flex">
+        <a id="topWhatsApp" class="min-h-11 rounded-full border border-amber-200/25 px-5 py-2.5 text-sm font-semibold text-amber-100 transition hover:bg-amber-200/10" rel="noopener noreferrer">WhatsApp</a>
+        <button data-open-inquiry class="luxury-button min-h-11 rounded-full bg-amber-200 px-5 py-2.5 text-sm font-bold text-charcoal shadow-copper transition hover:scale-[1.02]">Inquiry Now</button>
+      </div>
+      <button id="mobileMenuButton" type="button" class="min-h-11 rounded-full border border-white/15 px-4 text-sm font-semibold text-cream md:hidden" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </div>
+    <div id="mobileMenu" class="hidden border-t border-white/10 px-4 pb-4 md:hidden">
+      <nav class="mx-auto grid max-w-7xl grid-cols-2 gap-2 text-sm font-semibold text-stone-200" aria-label="Mobile navigation">
+        <a class="rounded-xl bg-white/[.06] px-4 py-3" href="#gallery">Gallery</a>
+        <a class="rounded-xl bg-white/[.06] px-4 py-3" href="#courses">Courses</a>
+        <a class="rounded-xl bg-white/[.06] px-4 py-3" href="#demo">Demo Class</a>
+        <a class="rounded-xl bg-white/[.06] px-4 py-3" href="#contact">Contact</a>
+        <button data-open-inquiry class="col-span-2 rounded-xl bg-amber-200 px-4 py-3 font-bold text-charcoal">Inquiry Now</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="mx-auto grid max-w-7xl gap-9 px-4 pb-14 pt-7 sm:px-6 md:pt-14 lg:grid-cols-[.98fr_1.02fr] lg:gap-14 lg:px-8 lg:pb-24">
+      <div class="order-2 flex flex-col justify-center lg:order-1">
+        <div class="reveal">
+          <p class="inline-flex rounded-full border border-amber-200/25 bg-amber-200/10 px-4 py-2 text-xs font-bold uppercase tracking-[.22em] text-amber-100">English training with premium mentorship</p>
+          <h1 class="mt-6 text-4xl font-semibold tracking-tight text-cream sm:text-6xl lg:text-7xl">Speak better. Present stronger. Grow with confidence.</h1>
+          <p class="mt-6 max-w-2xl text-base leading-8 text-stone-300 sm:text-lg">Founder &amp; Director <strong class="text-amber-100">Gaurav Sir</strong> is an English language trainer, motivational speaker, and business coach helping students and professionals communicate with clarity.</p>
+        </div>
+
+        <div class="reveal mt-7 flex flex-col gap-3 sm:flex-row">
+          <button data-open-inquiry class="luxury-button min-h-12 rounded-2xl bg-gradient-to-r from-amber-200 via-amber-400 to-copper px-6 py-3 font-bold text-charcoal shadow-copper transition hover:scale-[1.02]">Inquiry Now</button>
+          <a id="heroWhatsApp" class="min-h-12 rounded-2xl border border-amber-200/25 px-6 py-3 text-center font-bold text-amber-100 transition hover:bg-amber-200/10" rel="noopener noreferrer">WhatsApp chat</a>
+        </div>
+
+        <div class="reveal mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="glass rounded-2xl p-4">
+            <p class="text-2xl font-bold text-amber-100">100+</p>
+            <p class="mt-1 text-xs uppercase tracking-[.18em] text-stone-400">Day batches</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <p class="text-2xl font-bold text-amber-100">Demo</p>
+            <p class="mt-1 text-xs uppercase tracking-[.18em] text-stone-400">Class booking</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <p class="text-2xl font-bold text-amber-100">4.9</p>
+            <p class="mt-1 text-xs uppercase tracking-[.18em] text-stone-400">Rating</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <p class="text-2xl font-bold text-amber-100">50%</p>
+            <p class="mt-1 text-xs uppercase tracking-[.18em] text-stone-400">Offers</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="directorVisualWrap" class="order-1 lg:order-2">
+        <div class="reveal relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/[.08] p-3 shadow-glow backdrop-blur-2xl">
+          <img id="directorImage" class="h-[420px] w-full rounded-[1.55rem] object-cover sm:h-[560px] lg:h-[680px]" alt="Founder and Director Gaurav Sir">
+          <div class="director-caption absolute inset-x-6 bottom-6 rounded-3xl border border-white/15 p-5 shadow-2xl backdrop-blur-2xl">
+            <p class="text-xs font-bold uppercase tracking-[.24em] text-amber-200">Founder &amp; Director</p>
+            <h2 class="mt-2 text-2xl font-semibold">Gaurav Sir</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-300">English language trainer, motivational speaker, and business coach.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="border-y border-white/10 bg-black/12 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[.24em] text-amber-200">Gallery</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">Classroom energy, premium learning rhythm.</h2>
+          </div>
+          <p class="max-w-md text-sm leading-6 text-stone-300">Add real classroom photos or short video thumbnails from the admin page. The first tile becomes the featured visual.</p>
+        </div>
+
+        <div class="reveal mt-8 overflow-hidden rounded-2xl border border-amber-200/15 bg-amber-200/[.07] py-3">
+          <div class="keyword-strip gap-3 px-3" aria-label="Learning highlights">
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Fluency</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Grammar</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Public Speaking</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Legal English</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Confidence</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Business Coaching</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Presentation</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Fluency</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Grammar</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Public Speaking</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Legal English</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Confidence</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Business Coaching</span>
+            <span class="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-amber-100">Presentation</span>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="mosaic reveal mt-8"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <div class="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[.24em] text-amber-200">Course catalog</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">Choose the program that matches your next step.</h2>
+        </div>
+        <button data-open-inquiry class="min-h-12 rounded-2xl border border-amber-200/25 px-6 py-3 font-bold text-amber-100 transition hover:bg-amber-200/10">Ask for guidance</button>
+      </div>
+
+      <div id="batchStrip" class="reveal mt-8 rounded-3xl border border-amber-200/20 bg-gradient-to-r from-amber-200/14 via-white/[.06] to-copper/12 p-4 shadow-copper"></div>
+      <div id="courseGrid" class="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+    </section>
+
+    <section id="features" class="border-y border-white/10 bg-black/14 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-3xl">
+          <p class="text-sm font-bold uppercase tracking-[.24em] text-amber-200">Focused benefits</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">Two specialist tracks with practical outcomes.</h2>
+        </div>
+        <div class="mt-8 grid gap-5 lg:grid-cols-2">
+          <article class="reveal glass rounded-[1.6rem] p-5 sm:p-7">
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full bg-amber-200/12 px-3 py-1 text-xs font-bold uppercase tracking-[.18em] text-amber-100">Legal vocabulary</span>
+              <span class="rounded-full bg-amber-200/12 px-3 py-1 text-xs font-bold uppercase tracking-[.18em] text-amber-100">Drafting clarity</span>
+              <span class="rounded-full bg-amber-200/12 px-3 py-1 text-xs font-bold uppercase tracking-[.18em] text-amber-100">Court confidence</span>
+            </div>
+            <h3 class="mt-5 text-2xl font-semibold">Key Features + Benefits of Legal English Classes</h3>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-white/10 bg-black/18 p-4">
+                <p class="font-semibold text-amber-100">Legal terminology practice</p>
+                <p class="mt-2 text-sm leading-6 text-stone-300">Learn how legal words behave in notices, petitions, arguments, and client communication.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-black/18 p-4">
+                <p class="font-semibold text-amber-100">Professional speaking drills</p>
+                <p class="mt-2 text-sm leading-6 text-stone-300">Improve pronunciation, courtroom composure, and structured explanation.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-black/18 p-4">
+                <p class="font-semibold text-amber-100">Grammar for accuracy</p>
+                <p class="mt-2 text-sm leading-6 text-stone-300">Build sentence control so written and spoken legal English feels precise.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-black/18 p-4">
+                <p class="font-semibold text-amber-100">Confidence with clients</p>
+                <p class="mt-2 text-sm leading-6 text-stone-300">Practice explanations that are clear, respectful, and easy to understand.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal glass rounded-[1.6rem] p-5 sm:p-7">
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full bg-amber-200/12 px-3 py-1 text-xs font-bold uppercase tracking-[.18em] text-amber-100">Foundation</span>
+              <span class="rounded-full bg-amber-200/12 px-3 py-1 text-xs font-bold uppercase tracking-[.18em] text-amber-100">Advanced usage</span>
+              <span class="rounded-full bg-amber-200/12 px-3 py-1 text-xs font-bold uppercase tracking-[.18em] text-amber-100">Daily practice</span>
+            </div>
+            <h3 class="mt-5 text-2xl font-semibold">Key Features + Benefits of Basic to Advanced Grammar Classes</h3>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-white/10 bg-black/18 p-4">
+                <p class="font-semibold text-amber-100">Step-by-step grammar map</p>
+                <p class="mt-2 text-sm leading-6 text-stone-300">Move from tenses and sentence structure to clauses, voice, narration, and fluency usage.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-black/18 p-4">
+                <p class="font-semibold text-amber-100">Speaking-linked examples</p>
+                <p class="mt-2 text-sm leading-6 text-stone-300">Every concept connects to spoken English, not only written exercises.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-black/18 p-4">
+                <p class="font-semibold text-amber-100">Error correction habit</p>
+                <p class="mt-2 text-sm leading-6 text-stone-300">Find common mistakes quickly and replace them with confident sentence patterns.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-black/18 p-4">
+                <p class="font-semibold text-amber-100">Interview readiness</p>
+                <p class="mt-2 text-sm leading-6 text-stone-300">Use grammar to sound polished in introductions, answers, meetings, and presentations.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
+      <div class="reveal flex flex-col justify-center">
+        <p class="text-sm font-bold uppercase tracking-[.24em] text-amber-200">Demo class booking</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">Book a demo and get WhatsApp confirmation instantly.</h2>
+        <p class="mt-5 max-w-xl text-base leading-8 text-stone-300">Submit your details and the site saves the lead locally, then opens a pre-filled WhatsApp message to the institute number.</p>
+      </div>
+      <form id="demoForm" class="reveal glass rounded-[1.6rem] p-5 sm:p-7">
+        <input class="hidden" id="demoWebsite" autocomplete="off" tabindex="-1" aria-hidden="true">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block sm:col-span-2">
+            <span class="mb-2 block text-sm font-semibold text-stone-200">Name</span>
+            <input id="demoName" class="field min-h-12 px-4" required autocomplete="name" placeholder="Your name">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-semibold text-stone-200">Mobile</span>
+            <input id="demoMobile" class="field min-h-12 px-4" required autocomplete="tel" inputmode="numeric" placeholder="10 digit mobile">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-semibold text-stone-200">Preferred Course</span>
+            <select id="demoCourse" class="field min-h-12 px-4" required></select>
+          </label>
+        </div>
+        <p id="demoMessage" class="mt-4 min-h-5 text-sm text-amber-100"></p>
+        <button type="submit" class="luxury-button mt-3 min-h-12 w-full rounded-2xl bg-gradient-to-r from-amber-200 via-amber-400 to-copper px-5 py-3 font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Book demo on WhatsApp</button>
+      </form>
+    </section>
+
+    <section id="reviews" class="border-y border-white/10 bg-black/14 py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal grid gap-5 lg:grid-cols-[.75fr_1.25fr]">
+          <div class="glass rounded-[1.6rem] p-6">
+            <p class="text-sm font-bold uppercase tracking-[.24em] text-amber-200">Reviews &amp; Rating</p>
+            <div class="mt-6 flex items-end gap-3">
+              <span class="text-6xl font-semibold tracking-tight">4.9</span>
+              <span class="pb-2 text-xl text-stone-300">/5</span>
+            </div>
+            <p class="mt-3 text-amber-100" aria-label="5 star rating">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+            <p class="mt-4 text-sm leading-6 text-stone-300">Based on student feedback for clarity, confidence, class energy, and practical speaking improvement.</p>
+          </div>
+          <div class="grid gap-4 md:grid-cols-3">
+            <article class="glass rounded-[1.35rem] p-5">
+              <p class="text-amber-100">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+              <p class="mt-4 text-sm leading-6 text-stone-300">"Grammar concepts became simple and my speaking confidence improved in class discussions."</p>
+              <p class="mt-4 font-semibold text-cream">Ankit Verma</p>
+            </article>
+            <article class="glass rounded-[1.35rem] p-5">
+              <p class="text-amber-100">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+              <p class="mt-4 text-sm leading-6 text-stone-300">"The public speaking practice helped me present without hesitation."</p>
+              <p class="mt-4 font-semibold text-cream">Priya Sahu</p>
+            </article>
+            <article class="glass rounded-[1.35rem] p-5">
+              <p class="text-amber-100">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+              <p class="mt-4 text-sm leading-6 text-stone-300">"Business training gave me structure for communication, planning, and client meetings."</p>
+              <p class="mt-4 font-semibold text-cream">Rahul Tiwari</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <div class="reveal glass overflow-hidden rounded-[2rem]">
+        <div class="grid gap-0 lg:grid-cols-[1.05fr_.95fr]">
+          <div class="p-6 sm:p-9">
+            <p class="text-sm font-bold uppercase tracking-[.24em] text-amber-200">Contact</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">Talk to the institute team.</h2>
+            <p class="mt-5 max-w-xl text-base leading-8 text-stone-300">Call directly or open WhatsApp chat with one tap. Both numbers are shown for mobile and desktop users.</p>
+            <div class="mt-8 grid gap-3 sm:grid-cols-2">
+              <a href="tel:+918817409335" class="rounded-2xl border border-white/12 bg-black/18 p-5 transition hover:border-amber-200/35">
+                <span class="block text-xs font-bold uppercase tracking-[.22em] text-stone-400">Mobile</span>
+                <span class="mt-2 block text-2xl font-semibold text-amber-100">8817409335</span>
+              </a>
+              <a href="tel:+919285049868" class="rounded-2xl border border-white/12 bg-black/18 p-5 transition hover:border-amber-200/35">
+                <span class="block text-xs font-bold uppercase tracking-[.22em] text-stone-400">WhatsApp</span>
+                <span class="mt-2 block text-2xl font-semibold text-amber-100">9285049868</span>
+              </a>
+            </div>
+          </div>
+          <div class="flex flex-col justify-center gap-4 border-t border-white/10 bg-gradient-to-br from-amber-200/14 to-copper/12 p-6 sm:p-9 lg:border-l lg:border-t-0">
+            <a id="contactWhatsApp1" class="min-h-12 rounded-2xl bg-amber-200 px-6 py-3 text-center font-bold text-charcoal shadow-copper transition hover:scale-[1.01]" rel="noopener noreferrer">Chat on WhatsApp: 8817409335</a>
+            <a id="contactWhatsApp2" class="min-h-12 rounded-2xl border border-amber-200/25 px-6 py-3 text-center font-bold text-amber-100 transition hover:bg-amber-200/10" rel="noopener noreferrer">Chat on WhatsApp: 9285049868</a>
+            <button data-open-inquiry class="min-h-12 rounded-2xl border border-white/15 px-6 py-3 font-bold text-cream transition hover:bg-white/10">Send inquiry details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-stone-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; <span id="year"></span> GAURAV INSTITUTE BILASPUR (C.G.). Frontend demo website.</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="resetGate" type="button" class="rounded-full border border-white/12 px-4 py-2 text-xs font-semibold uppercase tracking-[.16em] text-stone-300 transition hover:text-amber-100">Reset entry gate</button>
+        <a href="admin.html" class="rounded-full border border-amber-200/25 px-4 py-2 text-xs font-bold uppercase tracking-[.16em] text-amber-100 transition hover:bg-amber-200/10">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="inquiryModal" class="fixed inset-0 z-[80] hidden overflow-y-auto bg-black/70 px-4 py-8 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+    <div class="mx-auto flex min-h-full max-w-lg items-center justify-center">
+      <form id="inquiryForm" class="glass w-full rounded-[1.6rem] p-5 shadow-glow sm:p-7">
+        <input class="hidden" id="inquiryWebsite" autocomplete="off" tabindex="-1" aria-hidden="true">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <img id="modalLogo" class="brand-logo h-12 w-12 rounded-2xl shadow-copper" alt="Gaurav Institute logo">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[.2em] text-amber-200">Inquiry Now</p>
+              <h2 id="inquiryTitle" class="text-xl font-semibold">Send course inquiry</h2>
+            </div>
+          </div>
+          <button id="closeInquiry" type="button" class="min-h-11 min-w-11 rounded-full border border-white/15 text-xl text-stone-200 transition hover:bg-white/10" aria-label="Close inquiry modal">&times;</button>
+        </div>
+        <div class="mt-6 space-y-4">
+          <label class="block">
+            <span class="mb-2 block text-sm font-semibold text-stone-200">Name</span>
+            <input id="inquiryName" class="field min-h-12 px-4" required autocomplete="name" placeholder="Your name">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-semibold text-stone-200">Mobile</span>
+            <input id="inquiryMobile" class="field min-h-12 px-4" required autocomplete="tel" inputmode="numeric" placeholder="10 digit mobile">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-semibold text-stone-200">Course interest</span>
+            <select id="inquiryCourse" class="field min-h-12 px-4" required></select>
+          </label>
+        </div>
+        <p id="inquiryMessage" class="mt-4 min-h-5 text-sm text-amber-100"></p>
+        <button type="submit" class="luxury-button mt-3 min-h-12 w-full rounded-2xl bg-gradient-to-r from-amber-200 via-amber-400 to-copper px-5 py-3 font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Open WhatsApp inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE = {
+        log: 'gi_activity_log_v1',
+        courses: 'gi_course_catalog_v1',
+        batch: 'gi_batch_settings_v1',
+        media: 'gi_media_settings_v1',
+        unlock: 'gi_site_unlock_v1'
+      };
+
+      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxdLlotrpl0th3ZrWcU-8kOUl4wfdH3VVp2oc1abiEcn-qtp0JB0VZp2scHAw3krK4n/exec";
+      const ADMIN_WHATSAPP = '918817409335';
+      const SECOND_WHATSAPP = '919285049868';
+      const RUPEE = '\u20b9';
+      const memoryStore = {};
+
+      const defaultCourses = [
+        { id: 'spoken-english', name: 'Spoken English Classes', duration: '100 days', originalFee: 5000, discountedFee: 4000, note: 'Primary fluency program with daily speaking practice.' },
+        { id: 'public-speaking', name: 'Public Speaking Classes', duration: '100 days', originalFee: 25000, discountedFee: 10000, note: 'Stage confidence, body language, and presentation drills.' },
+        { id: 'grammar-advanced', name: 'Basic to Advanced English Grammar', duration: '90 days', originalFee: 6000, discountedFee: 3000, note: 'Grammar foundations through advanced usage patterns.' },
+        { id: 'legal-english', name: 'Legal English + Grammar', duration: '60 days', originalFee: 5000, discountedFee: 2500, note: 'Legal vocabulary, drafting clarity, and professional communication.' },
+        { id: 'personality-development', name: 'Personality Development Classes', duration: '100 days', originalFee: 20000, discountedFee: 10000, note: 'Confidence, grooming, communication, and interview readiness.' },
+        { id: 'business-training', name: 'Business Training Program', duration: '250 days', originalFee: 100000, discountedFee: 50000, note: 'Bonus: Spoken English + Public Speaking free.' }
+      ];
+
+      const defaultBatch = {
+        name: 'Premium English Growth Batch',
+        start: 'New admissions open this week',
+        timing: 'Morning and evening slots available',
+        seats: 18
+      };
+
+      const defaultMedia = {
+        directorImage: '',
+        galleryUrls: Array.from({ length: 15 }, function () { return ''; })
+      };
+
+      function $(selector, root) {
+        return (root || document).querySelector(selector);
+      }
+
+      function $all(selector, root) {
+        return Array.from((root || document).querySelectorAll(selector));
+      }
+
+      function safeParse(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key) || memoryStore[key];
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch (error) {
+          try {
+            const raw = memoryStore[key];
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (innerError) {}
+          return fallback;
+        }
+      }
+
+      function save(key, value) {
+        const raw = JSON.stringify(value);
+        memoryStore[key] = raw;
+        try {
+          localStorage.setItem(key, raw);
+        } catch (error) {
+          console.warn('Local storage unavailable; using memory fallback.', error);
+        }
+      }
+
+      function makeId(prefix) {
+        return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function ensureDefaults() {
+        const courses = safeParse(STORAGE.courses, null);
+        if (!Array.isArray(courses) || courses.length === 0) {
+          save(STORAGE.courses, defaultCourses);
+        } else {
+          const hasSpoken = courses.some(function (course) {
+            return String(course.name || '').toLowerCase().includes('spoken english');
+          });
+          if (!hasSpoken) {
+            save(STORAGE.courses, [defaultCourses[0]].concat(courses));
+            logActivity('migration', 'Spoken English course restored');
+          }
+        }
+
+        if (!safeParse(STORAGE.batch, null)) {
+          save(STORAGE.batch, defaultBatch);
+        }
+
+        const media = safeParse(STORAGE.media, null);
+        if (!media || !Array.isArray(media.galleryUrls)) {
+          save(STORAGE.media, defaultMedia);
+        } else if (media.galleryUrls.length < 15) {
+          media.galleryUrls = media.galleryUrls.concat(Array.from({ length: 15 - media.galleryUrls.length }, function () { return ''; })).slice(0, 15);
+          save(STORAGE.media, media);
+        }
+
+        if (!Array.isArray(safeParse(STORAGE.log, []))) {
+          save(STORAGE.log, []);
+        }
+      }
+
+      function getCourses() {
+        return safeParse(STORAGE.courses, defaultCourses);
+      }
+
+      function getBatch() {
+        return Object.assign({}, defaultBatch, safeParse(STORAGE.batch, {}));
+      }
+
+      function getMedia() {
+        const media = Object.assign({}, defaultMedia, safeParse(STORAGE.media, {}));
+        media.galleryUrls = Array.isArray(media.galleryUrls) ? media.galleryUrls.slice(0, 15) : defaultMedia.galleryUrls.slice();
+        while (media.galleryUrls.length < 15) media.galleryUrls.push('');
+        return media;
+      }
+
+      function escapeHtml(value) {
+        return String(value || '').replace(/[&<>"']/g, function (char) {
+          return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+          }[char];
+        });
+      }
+
+      function formatMoney(value) {
+        const amount = Number(value || 0);
+        return RUPEE + amount.toLocaleString('en-IN');
+      }
+
+      function normalizeMobile(value) {
+        let digits = String(value || '').replace(/\D/g, '');
+        if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+        if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+        return digits;
+      }
+
+      function validName(value) {
+        const text = String(value || '').trim();
+        return text.length >= 2 && text.length <= 70 && /^[a-zA-Z .'-]+$/.test(text);
+      }
+
+      function validMobile(value) {
+        return /^[6-9]\d{9}$/.test(normalizeMobile(value));
+      }
+
+      function waLink(number, message) {
+        return waAppLink(number, message);
+      }
+
+      function waAppLink(number, message) {
+        const encoded = encodeURIComponent(message || '');
+        const phone = String(number || '').replace(/\D/g, '');
+        const ua = navigator.userAgent || '';
+        if (/Android/i.test(ua)) {
+          return 'intent://send?phone=' + phone + '&text=' + encoded + '#Intent;scheme=whatsapp;package=com.whatsapp;end';
+        }
+        return 'whatsapp://send/?phone=' + phone + '&text=' + encoded;
+      }
+
+      function openWhatsAppChat(number, message) {
+        window.location.href = waAppLink(number, message);
+      }
+
+      function logActivity(type, detail) {
+        const log = safeParse(STORAGE.log, []);
+        log.unshift({ id: makeId('log'), type: type, detail: detail, timestamp: new Date().toISOString() });
+        save(STORAGE.log, log.slice(0, 300));
+      }
+
+      async function googleScriptRequest(payload) {
+        const url = String(GOOGLE_SCRIPT_URL || '').trim();
+        if (!url) {
+          throw new Error('Google Apps Script URL is not configured.');
+        }
+
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error('Google Sheet request failed.');
+        }
+
+        const data = await response.json();
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || 'Google Sheet request failed.');
+        }
+        return data;
+      }
+
+      function saveLeadToGoogleSheet(lead) {
+        return googleScriptRequest({
+          action: 'submit',
+          timestamp: lead.timestamp,
+          type: lead.type,
+          name: lead.name,
+          phone: lead.mobile,
+          course: lead.course
+        }).then(function (response) {
+          logActivity('lead', (lead.type || 'Lead') + ' saved to Google Sheet for ' + lead.name);
+          return response;
+        });
+      }
+
+      function logoDataUri() {
+        return 'assets/gaurav-institute-logo.png';
+      }
+
+      function directorPlaceholderImage() {
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1300" viewBox="0 0 1100 1300"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#052f2a"/><stop offset=".56" stop-color="#0f5a4c"/><stop offset="1" stop-color="#d8b86a"/></linearGradient><radialGradient id="glow" cx=".3" cy=".15" r=".85"><stop stop-color="#fffaf0" stop-opacity=".32"/><stop offset=".58" stop-color="#fffaf0" stop-opacity=".06"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient><pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0v64" fill="none" stroke="#fffaf0" stroke-opacity=".07"/></pattern><linearGradient id="line" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#d8b86a"/></linearGradient></defs><rect width="1100" height="1300" rx="42" fill="url(#bg)"/><rect width="1100" height="1300" rx="42" fill="url(#glow)"/><rect width="1100" height="1300" rx="42" fill="url(#grid)"/><circle cx="550" cy="430" r="155" fill="#fffaf0" fill-opacity=".16" stroke="url(#line)" stroke-width="6"/><path d="M255 965c45-208 169-313 295-313s250 105 295 313" fill="#fffaf0" fill-opacity=".13" stroke="url(#line)" stroke-width="6"/><rect x="70" y="70" width="960" height="1160" rx="34" fill="none" stroke="#fffaf0" stroke-opacity=".28" stroke-width="2"/><text x="550" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#e8d28b" letter-spacing="9">DIRECTOR IMAGE</text></svg>';
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      function placeholderImage(label, sublabel, wide) {
+        const width = wide ? 1100 : 760;
+        const height = wide ? 780 : 760;
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#052f2a"/><stop offset=".52" stop-color="#0f5a4c"/><stop offset="1" stop-color="#d8b86a"/></linearGradient><radialGradient id="r" cx=".22" cy=".18" r=".8"><stop stop-color="#fffaf0" stop-opacity=".34"/><stop offset=".58" stop-color="#fffaf0" stop-opacity=".06"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient><pattern id="p" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0v54" fill="none" stroke="#fffaf0" stroke-opacity=".08"/></pattern></defs><rect width="' + width + '" height="' + height + '" rx="34" fill="url(#bg)"/><rect width="' + width + '" height="' + height + '" rx="34" fill="url(#r)"/><rect width="' + width + '" height="' + height + '" rx="34" fill="url(#p)"/><rect x="38" y="38" width="' + (width - 76) + '" height="' + (height - 76) + '" rx="28" fill="none" stroke="#fffaf0" stroke-opacity=".28" stroke-width="2"/><circle cx="' + (width / 2) + '" cy="' + (height / 2 - 18) + '" r="' + (wide ? 78 : 52) + '" fill="#fffaf0" fill-opacity=".08" stroke="#fffaf0" stroke-opacity=".26" stroke-width="2"/><path d="M' + (width / 2 - 28) + ' ' + (height / 2 - 18) + 'h56M' + (width / 2) + ' ' + (height / 2 - 46) + 'v56" stroke="#fffaf0" stroke-opacity=".42" stroke-width="6" stroke-linecap="round"/><text x="' + (width / 2) + '" y="' + (height / 2 + (wide ? 96 : 76)) + '" text-anchor="middle" font-family="Arial, sans-serif" font-size="' + (wide ? 22 : 18) + '" font-weight="800" fill="#e8d28b" letter-spacing="5">' + escapeHtml(sublabel) + '</text></svg>';
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      function setImageFallback(img, fallback) {
+        img.addEventListener('error', function () {
+          if (img.src !== fallback) img.src = fallback;
+        });
+      }
+
+      function courseTag(name) {
+        const lower = String(name || '').toLowerCase();
+        if (lower.includes('business training')) return 'Premium';
+        if (lower.includes('spoken english') || lower.includes('public speaking')) return 'Primary';
+        return 'Pro';
+      }
+
+      function renderBrand() {
+        const logo = logoDataUri();
+        ['brandLogo', 'gateLogo', 'modalLogo'].forEach(function (id) {
+          const img = $('#' + id);
+          if (img) img.src = logo;
+        });
+      }
+
+      function renderMedia() {
+        const media = getMedia();
+        const aboutSection = $('#about');
+        const directorWrap = $('#directorVisualWrap');
+        const director = $('#directorImage');
+        const hasDirectorImage = Boolean(String(media.directorImage || '').trim());
+
+        if (aboutSection) {
+          aboutSection.classList.toggle('hero-no-image', !hasDirectorImage);
+        }
+        if (directorWrap) {
+          directorWrap.classList.toggle('hidden', !hasDirectorImage);
+        }
+        if (hasDirectorImage) {
+          director.onerror = function () {
+            if (aboutSection) aboutSection.classList.add('hero-no-image');
+            if (directorWrap) directorWrap.classList.add('hidden');
+          };
+          director.src = media.directorImage;
+        } else {
+          director.removeAttribute('src');
+        }
+
+        const gallerySection = $('#gallery');
+        const grid = $('#galleryGrid');
+        grid.innerHTML = '';
+        const activeMedia = media.galleryUrls.filter(function (url) {
+          return String(url || '').trim();
+        });
+
+        if (gallerySection) {
+          gallerySection.classList.toggle('hidden', activeMedia.length === 0);
+        }
+        $all('a[href="#gallery"]').forEach(function (link) {
+          link.classList.toggle('hidden', activeMedia.length === 0);
+        });
+
+        activeMedia.forEach(function (url, index) {
+          const tile = document.createElement('article');
+          tile.className = 'group relative overflow-hidden rounded-[1.35rem] border border-white/12 bg-white/[.06] shadow-2xl';
+          if (index === 0) tile.classList.add('tile-featured');
+          if ([4, 9, 13].includes(index)) tile.classList.add('tile-wide');
+
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = 'Gaurav Institute classroom media ' + (index + 1);
+          img.loading = 'lazy';
+          img.className = 'h-full w-full object-cover transition duration-700 group-hover:scale-105';
+          img.addEventListener('error', function () {
+            tile.remove();
+            if (!grid.children.length && gallerySection) gallerySection.classList.add('hidden');
+          });
+
+          const overlay = document.createElement('div');
+          overlay.className = 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3';
+          overlay.innerHTML = '<p class="text-xs font-bold uppercase tracking-[.18em] text-amber-100">Media</p><p class="mt-1 text-sm font-semibold text-cream">Classroom moment ' + String(index + 1).padStart(2, '0') + '</p>';
+
+          tile.appendChild(img);
+          tile.appendChild(overlay);
+          grid.appendChild(tile);
+        });
+      }
+
+      function renderBatch() {
+        const batch = getBatch();
+        $('#batchStrip').innerHTML =
+          '<div class="grid gap-4 md:grid-cols-4">' +
+          '<div class="md:col-span-2"><p class="text-xs font-bold uppercase tracking-[.22em] text-amber-200">Current Batch Info</p><p class="mt-2 text-xl font-semibold">' + escapeHtml(batch.name) + '</p><p class="mt-1 text-sm text-stone-300">' + escapeHtml(batch.start) + ' | ' + escapeHtml(batch.timing) + '</p></div>' +
+          '<div><p class="text-xs font-bold uppercase tracking-[.22em] text-amber-200">Seat Availability</p><p class="mt-2 text-3xl font-semibold">' + escapeHtml(batch.seats) + '</p><p class="text-sm text-stone-300">Seats visible from admin settings</p></div>' +
+          '<div class="flex items-center"><button data-open-inquiry class="min-h-12 w-full rounded-2xl bg-amber-200 px-5 py-3 font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Reserve a seat</button></div>' +
+          '</div>';
+      }
+
+      function renderCourses() {
+        const grid = $('#courseGrid');
+        grid.innerHTML = '';
+        getCourses().forEach(function (course) {
+          const tag = courseTag(course.name);
+          const article = document.createElement('article');
+          article.className = 'reveal glass flex min-h-[315px] flex-col rounded-[1.6rem] p-5 sm:p-6';
+          article.innerHTML =
+            '<div class="flex items-start justify-between gap-3">' +
+            '<span class="rounded-full ' + (tag === 'Premium' ? 'bg-amber-200 text-charcoal' : 'bg-white/10 text-amber-100') + ' px-3 py-1 text-xs font-bold uppercase tracking-[.16em]">' + tag + '</span>' +
+            '<span class="rounded-full border border-white/12 px-3 py-1 text-xs font-semibold text-stone-300">' + escapeHtml(course.duration) + '</span>' +
+            '</div>' +
+            '<h3 class="mt-5 text-2xl font-semibold tracking-tight">' + escapeHtml(course.name) + '</h3>' +
+            '<p class="mt-3 min-h-[48px] text-sm leading-6 text-stone-300">' + escapeHtml(course.note || 'Focused training with practical classroom exercises.') + '</p>' +
+            '<div class="mt-5 rounded-2xl border border-white/10 bg-black/18 p-4">' +
+            '<p class="text-sm text-stone-400">Original fee <span class="ml-2 text-stone-500 line-through">' + formatMoney(course.originalFee) + '</span></p>' +
+            '<p class="mt-1 text-3xl font-bold text-amber-100">' + formatMoney(course.discountedFee) + '</p>' +
+            '</div>' +
+            '<button data-open-inquiry data-course="' + escapeHtml(course.name) + '" class="mt-auto min-h-12 rounded-2xl border border-amber-200/25 px-5 py-3 font-bold text-amber-100 transition hover:bg-amber-200/10">Inquiry for this course</button>';
+          grid.appendChild(article);
+        });
+        refreshRevealObservers();
+      }
+
+      function populateCourseSelects() {
+        const courses = getCourses();
+        ['demoCourse', 'inquiryCourse'].forEach(function (id) {
+          const select = $('#' + id);
+          if (!select) return;
+          const selected = select.value;
+          select.innerHTML = '<option value="">Select course</option>' + courses.map(function (course) {
+            return '<option value="' + escapeHtml(course.name) + '">' + escapeHtml(course.name) + '</option>';
+          }).join('');
+          if (selected) select.value = selected;
+        });
+      }
+
+      function renderLinks() {
+        const message = 'Hello Gaurav Institute, I want to know about your English courses.';
+        const link1 = waAppLink(ADMIN_WHATSAPP, message);
+        const link2 = waAppLink(SECOND_WHATSAPP, message);
+        ['topWhatsApp', 'heroWhatsApp', 'contactWhatsApp1'].forEach(function (id) {
+          const anchor = $('#' + id);
+          if (anchor) {
+            anchor.href = link1;
+            anchor.dataset.whatsappPhone = ADMIN_WHATSAPP;
+            anchor.dataset.whatsappMessage = message;
+          }
+        });
+        $('#contactWhatsApp2').href = link2;
+        $('#contactWhatsApp2').dataset.whatsappPhone = SECOND_WHATSAPP;
+        $('#contactWhatsApp2').dataset.whatsappMessage = message;
+      }
+
+      function showMessage(el, text, isError) {
+        el.textContent = text;
+        el.classList.toggle('text-red-200', Boolean(isError));
+        el.classList.toggle('text-amber-100', !isError);
+      }
+
+      async function handleLeadForm(formType) {
+        const isDemo = formType === 'demo';
+        const prefix = isDemo ? 'demo' : 'inquiry';
+        const form = $('#' + prefix + 'Form');
+        const submitButton = form ? form.querySelector('button[type="submit"]') : null;
+        const name = $('#' + prefix + 'Name').value.trim();
+        const mobile = normalizeMobile($('#' + prefix + 'Mobile').value);
+        const course = $('#' + prefix + 'Course').value;
+        const honeypot = $('#' + prefix + 'Website').value;
+        const messageEl = $('#' + prefix + 'Message');
+
+        if (honeypot) {
+          showMessage(messageEl, 'Submission blocked.', true);
+          return;
+        }
+        if (!validName(name)) {
+          showMessage(messageEl, 'Please enter a valid name.', true);
+          return;
+        }
+        if (!validMobile(mobile)) {
+          showMessage(messageEl, 'Please enter a valid 10 digit mobile number.', true);
+          return;
+        }
+        if (!course) {
+          showMessage(messageEl, 'Please select a course.', true);
+          return;
+        }
+
+        const lead = {
+          timestamp: new Date().toISOString(),
+          type: isDemo ? 'Demo Class' : 'Inquiry',
+          name: name,
+          mobile: mobile,
+          course: course
+        };
+
+        try {
+          if (submitButton) submitButton.disabled = true;
+          showMessage(messageEl, 'Saving to Google Sheet...', false);
+          await saveLeadToGoogleSheet(lead);
+          const whatsAppMessage = (isDemo ? 'Demo class booking' : 'Course inquiry') + '\nName: ' + name + '\nMobile: ' + mobile + '\nCourse: ' + course + '\nTime: ' + new Date(lead.timestamp).toLocaleString();
+          showMessage(messageEl, isDemo ? 'Demo saved to Google Sheet. Opening WhatsApp app...' : 'Inquiry saved to Google Sheet. Opening WhatsApp app...', false);
+          if (isDemo) {
+            $('#demoForm').reset();
+            populateCourseSelects();
+          } else {
+            setTimeout(closeInquiry, 900);
+          }
+          window.setTimeout(function () {
+            openWhatsAppChat(ADMIN_WHATSAPP, whatsAppMessage);
+          }, 500);
+        } catch (error) {
+          showMessage(messageEl, error.message || 'Could not save to Google Sheet. Please try again.', true);
+        } finally {
+          if (submitButton) submitButton.disabled = false;
+        }
+      }
+
+      function openInquiry(course) {
+        const modal = $('#inquiryModal');
+        modal.classList.remove('hidden');
+        document.body.classList.add('modal-open');
+        $('#inquiryMessage').textContent = '';
+        if (course) $('#inquiryCourse').value = course;
+        setTimeout(function () { $('#inquiryName').focus(); }, 60);
+      }
+
+      function closeInquiry() {
+        $('#inquiryModal').classList.add('hidden');
+        document.body.classList.remove('modal-open');
+      }
+
+      function isUnlocked() {
+        const unlock = safeParse(STORAGE.unlock, null);
+        return unlock && unlock.unlocked === true;
+      }
+
+      function showGateIfNeeded() {
+        if (isUnlocked()) return;
+        $('#entryGate').classList.remove('hidden');
+        document.body.classList.add('modal-open');
+      }
+
+      function hideGate() {
+        $('#entryGate').classList.add('hidden');
+        document.body.classList.remove('modal-open');
+      }
+
+      function setupGate() {
+        $('#gateForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          const name = $('#gateName').value.trim();
+          const mobile = normalizeMobile($('#gateMobile').value);
+          const message = $('#gateMessage');
+          if (!validName(name)) {
+            showMessage(message, 'Please enter a valid name.', true);
+            return;
+          }
+          if (!validMobile(mobile)) {
+            showMessage(message, 'Please enter a valid 10 digit mobile number.', true);
+            return;
+          }
+          save(STORAGE.unlock, { unlocked: true, name: name, mobile: mobile, at: new Date().toISOString() });
+          logActivity('unlock', name + ' unlocked the website');
+          showMessage(message, 'Opening the website...', false);
+          setTimeout(hideGate, 350);
+        });
+      }
+
+      let observer = null;
+
+      function refreshRevealObservers() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          $all('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+          return;
+        }
+        if (!observer) {
+          observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: .13 });
+        }
+        $all('.reveal:not(.is-visible)').forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+      function setupInteractions() {
+        document.addEventListener('click', function (event) {
+          const whatsAppLink = event.target.closest('[data-whatsapp-phone]');
+          if (whatsAppLink) {
+            event.preventDefault();
+            openWhatsAppChat(whatsAppLink.dataset.whatsappPhone, whatsAppLink.dataset.whatsappMessage || '');
+            return;
+          }
+
+          const button = event.target.closest('[data-open-inquiry]');
+          if (!button) return;
+          event.preventDefault();
+          openInquiry(button.getAttribute('data-course') || '');
+        });
+        $('#closeInquiry').addEventListener('click', closeInquiry);
+        $('#inquiryModal').addEventListener('click', function (event) {
+          if (event.target === event.currentTarget) closeInquiry();
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && !$('#inquiryModal').classList.contains('hidden')) closeInquiry();
+        });
+        $('#inquiryForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          handleLeadForm('inquiry');
+        });
+        $('#demoForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          handleLeadForm('demo');
+        });
+        $('#mobileMenuButton').addEventListener('click', function () {
+          const menu = $('#mobileMenu');
+          const isHidden = menu.classList.toggle('hidden');
+          $('#mobileMenuButton').setAttribute('aria-expanded', String(!isHidden));
+        });
+        $all('#mobileMenu a, #mobileMenu button').forEach(function (item) {
+          item.addEventListener('click', function () {
+            $('#mobileMenu').classList.add('hidden');
+            $('#mobileMenuButton').setAttribute('aria-expanded', 'false');
+          });
+        });
+        $('#resetGate').addEventListener('click', function () {
+          localStorage.removeItem(STORAGE.unlock);
+          logActivity('unlock-reset', 'Entry gate reset from footer');
+          showGateIfNeeded();
+        });
+      }
+
+      function init() {
+        ensureDefaults();
+        renderBrand();
+        renderMedia();
+        renderBatch();
+        renderCourses();
+        populateCourseSelects();
+        renderLinks();
+        setupInteractions();
+        setupGate();
+        refreshRevealObservers();
+        showGateIfNeeded();
+        $('#year').textContent = new Date().getFullYear();
+        window.addEventListener('storage', function (event) {
+          if ([STORAGE.courses, STORAGE.batch, STORAGE.media].includes(event.key)) {
+            ensureDefaults();
+            renderMedia();
+            renderBatch();
+            renderCourses();
+            populateCourseSelects();
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

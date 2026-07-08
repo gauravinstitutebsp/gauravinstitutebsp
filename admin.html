@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <title>Admin | GAURAV INSTITUTE BILASPUR (C.G.)</title>
+  <script>
+    tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              charcoal: '#052f2a',
+              copper: '#0f5a4c',
+              amberlux: '#d8b86a',
+              cream: '#fffaf0'
+            },
+            boxShadow: {
+              glow: '0 24px 90px rgba(15,90,76,.24)',
+              copper: '0 18px 55px rgba(216,184,106,.18)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --charcoal: #052f2a;
+      --copper: #0f5a4c;
+      --amber: #d8b86a;
+      --cream: #fffaf0;
+      --line: rgba(255, 250, 240, .18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body, a, button, input, select, textarea {
+      cursor: default !important;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 2%, rgba(216, 184, 106, .2), transparent 31rem),
+        radial-gradient(circle at 95% 22%, rgba(15, 90, 76, .34), transparent 34rem),
+        linear-gradient(135deg, #031d1a 0%, #07362f 55%, #021511 100%);
+      color: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255, 250, 240, .034) 0 1px, transparent 1px 88px),
+        repeating-linear-gradient(0deg, rgba(255, 250, 240, .026) 0 1px, transparent 1px 88px);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.88), rgba(0,0,0,.25));
+    }
+
+    .glass {
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(255,250,240,.14), rgba(255,250,240,.055));
+      box-shadow: 0 24px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .field {
+      width: 100%;
+      border-radius: .95rem;
+      border: 1px solid rgba(255, 248, 236, .18);
+      background: rgba(2, 21, 17, .44);
+      color: var(--cream);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .field:focus {
+      border-color: rgba(216, 184, 106, .72);
+      box-shadow: 0 0 0 4px rgba(216, 184, 106, .13);
+      background: rgba(2, 21, 17, .62);
+    }
+
+    .field::placeholder {
+      color: rgba(185, 208, 197, .72);
+    }
+
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    th, td {
+      border-bottom: 1px solid rgba(255, 248, 236, .1);
+      padding: .85rem .9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #e8d28b;
+      font-size: .75rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .text-cream { color: var(--cream) !important; }
+    .text-charcoal { color: #052f2a !important; }
+    .text-amber-100 { color: #e7fff5 !important; }
+    .text-amber-200 { color: #e8d28b !important; }
+    .bg-amber-200 { background-color: #f2dfaa !important; }
+    .border-amber-200\/25 { border-color: rgba(216, 184, 106, .25) !important; }
+    .bg-amber-200\/10 { background-color: rgba(216, 184, 106, .1) !important; }
+    .from-amber-200 {
+      --tw-gradient-from: #f2dfaa var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: rgba(242, 223, 170, 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+    .via-amber-400 {
+      --tw-gradient-to: rgba(216, 184, 106, 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), #d8b86a var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+    }
+    .to-copper {
+      --tw-gradient-to: #0f5a4c var(--tw-gradient-to-position) !important;
+    }
+    .shadow-copper {
+      box-shadow: 0 18px 55px rgba(216, 184, 106, .18), 0 0 0 1px rgba(255, 250, 240, .08) !important;
+    }
+    .brand-logo {
+      background: #fffaf0;
+      object-fit: contain;
+      padding: .12rem;
+    }
+    .admin-header {
+      background: rgba(5, 47, 42, .74);
+    }
+
+    /* Clean Apple/Nike-inspired admin reset */
+    :root {
+      color-scheme: light;
+      --charcoal: #07110f;
+      --copper: #013f32;
+      --amber: #c8a74f;
+      --cream: #fbf7ee;
+      --line: rgba(7, 17, 15, .1);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 78% 0%, rgba(1, 63, 50, .09), transparent 28rem),
+        linear-gradient(180deg, #fffdf7 0%, #f7f1e6 48%, #eef5ee 100%);
+      color: #07110f;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(rgba(7,17,15,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(7,17,15,.035) 1px, transparent 1px);
+      background-size: 92px 92px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.32), rgba(0,0,0,.04));
+    }
+
+    .glass {
+      border: 1px solid rgba(7, 17, 15, .09);
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 12px 34px rgba(7, 17, 15, .06);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .admin-header {
+      background: rgba(255, 253, 247, .78);
+      border-color: rgba(7, 17, 15, .08) !important;
+    }
+
+    .brand-logo {
+      background: #fffdf7;
+      border: 1px solid rgba(7, 17, 15, .08);
+      padding: .1rem;
+    }
+
+    .field {
+      border-color: rgba(7, 17, 15, .12);
+      background: rgba(255, 255, 255, .86);
+      color: #07110f;
+    }
+
+    .field:focus {
+      border-color: rgba(1, 63, 50, .45);
+      box-shadow: 0 0 0 4px rgba(1, 63, 50, .1);
+      background: #fff;
+    }
+
+    .field::placeholder {
+      color: rgba(101, 115, 110, .72);
+    }
+
+    th, td {
+      border-bottom-color: rgba(7, 17, 15, .08);
+    }
+
+    th {
+      color: #013f32;
+    }
+
+    .text-cream,
+    .text-stone-100,
+    .text-stone-200 {
+      color: #07110f !important;
+    }
+
+    .text-stone-300,
+    .text-stone-400,
+    .text-stone-500 {
+      color: #65736e !important;
+    }
+
+    .text-amber-100,
+    .text-amber-200 {
+      color: #013f32 !important;
+    }
+
+    .text-charcoal {
+      color: #fffdf7 !important;
+    }
+
+    .bg-amber-200,
+    .bg-gradient-to-r.from-amber-200,
+    .bg-gradient-to-r.from-amber-200.via-amber-400 {
+      background: #013f32 !important;
+      color: #fffdf7 !important;
+    }
+
+    .border-amber-200\/25 {
+      border-color: rgba(6, 72, 63, .18) !important;
+    }
+
+    .bg-amber-200\/10,
+    .bg-white\/10,
+    .bg-black\/16 {
+      background-color: rgba(255, 255, 255, .62) !important;
+    }
+
+    .shadow-copper,
+    .shadow-glow {
+      box-shadow: 0 12px 34px rgba(7, 17, 15, .06) !important;
+    }
+
+    header a,
+    header button {
+      color: #07110f !important;
+    }
+
+    header .bg-amber-200,
+    button[type="submit"].bg-amber-200,
+    button[type="submit"].bg-gradient-to-r {
+      color: #fffdf7 !important;
+    }
+
+    .backdrop-blur-2xl,
+    .backdrop-blur-3xl,
+    .backdrop-blur-xl {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    try {
+      if (window.top !== window.self) {
+        window.top.location = window.self.location.href;
+      }
+    } catch (error) {
+      /* Cross-origin frames may block top navigation; the CSP/meta policy still gives best-effort protection. */
+    }
+  </script>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <header class="admin-header mb-6 flex flex-col gap-4 rounded-[1.6rem] border border-white/10 p-4 backdrop-blur-2xl sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3">
+        <img id="adminLogo" class="brand-logo h-12 w-12 rounded-2xl shadow-copper" alt="Gaurav Institute logo">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.22em] text-amber-200">Admin panel</p>
+          <h1 class="text-lg font-bold tracking-[.08em] sm:text-xl">GAURAV INSTITUTE BILASPUR (C.G.)</h1>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="index.html" class="min-h-11 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200 transition hover:bg-white/10">Open website</a>
+        <button id="logoutButton" type="button" class="hidden min-h-11 rounded-full border border-amber-200/25 px-5 py-2.5 text-sm font-bold text-amber-100 transition hover:bg-amber-200/10">Logout</button>
+      </div>
+    </header>
+
+    <section id="loginPanel" class="mx-auto mt-12 max-w-md">
+      <form id="loginForm" class="glass rounded-[1.6rem] p-6 shadow-glow">
+        <p class="text-sm font-bold uppercase tracking-[.24em] text-amber-200">Secure login</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight">Admin access</h2>
+        <p class="mt-3 text-sm leading-6 text-stone-300">Enter authorized admin mobile number and PIN.</p>
+        <div class="mt-6 space-y-4">
+          <label class="block">
+            <span class="mb-2 block text-sm font-semibold text-stone-200">Admin mobile</span>
+            <input id="loginMobile" class="field min-h-12 px-4" autocomplete="tel" inputmode="numeric" required placeholder="10 digit mobile">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-semibold text-stone-200">Admin PIN</span>
+            <input id="loginPin" class="field min-h-12 px-4" inputmode="numeric" maxlength="4" required type="password" placeholder="Admin PIN">
+          </label>
+        </div>
+        <p id="loginMessage" class="mt-4 min-h-5 text-sm text-amber-100"></p>
+        <button type="submit" class="mt-3 min-h-12 w-full rounded-2xl bg-gradient-to-r from-amber-200 via-amber-400 to-copper px-5 py-3 font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Login</button>
+      </form>
+    </section>
+
+    <section id="adminPanel" class="hidden space-y-6">
+      <div class="grid gap-4 md:grid-cols-4">
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-stone-400">Leads</p>
+          <p id="statLeads" class="mt-2 text-3xl font-semibold text-amber-100">0</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-stone-400">Courses</p>
+          <p id="statCourses" class="mt-2 text-3xl font-semibold text-amber-100">0</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-stone-400">Seats</p>
+          <p id="statSeats" class="mt-2 text-3xl font-semibold text-amber-100">0</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-stone-400">Gallery slots</p>
+          <p class="mt-2 text-3xl font-semibold text-amber-100">15</p>
+        </div>
+      </div>
+
+      <section class="glass rounded-[1.6rem] p-5 sm:p-6">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[.22em] text-amber-200">1. Leads table</p>
+            <h2 class="mt-2 text-2xl font-semibold">Saved inquiries and demo bookings</h2>
+          </div>
+          <button id="downloadCsv" type="button" class="min-h-11 rounded-full bg-amber-200 px-5 py-2.5 text-sm font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Download Leads CSV</button>
+        </div>
+        <div class="mt-5 overflow-x-auto rounded-2xl border border-white/10">
+          <table class="min-w-full bg-black/16">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Type</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Course</th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid gap-6 lg:grid-cols-[.86fr_1.14fr]">
+        <form id="batchForm" class="glass rounded-[1.6rem] p-5 sm:p-6">
+          <p class="text-sm font-bold uppercase tracking-[.22em] text-amber-200">2. Batch &amp; seat controls</p>
+          <h2 class="mt-2 text-2xl font-semibold">Edit current batch strip</h2>
+          <div class="mt-5 grid gap-4">
+            <label class="block">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Batch name</span>
+              <input id="batchName" class="field min-h-12 px-4" required>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Start info</span>
+              <input id="batchStart" class="field min-h-12 px-4" required>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Timing</span>
+              <input id="batchTiming" class="field min-h-12 px-4" required>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Seats</span>
+              <input id="batchSeats" class="field min-h-12 px-4" min="0" required type="number">
+            </label>
+          </div>
+          <p id="batchMessage" class="mt-4 min-h-5 text-sm text-amber-100"></p>
+          <div class="mt-3 flex flex-col gap-3 sm:flex-row">
+            <button type="submit" class="min-h-12 flex-1 rounded-2xl bg-amber-200 px-5 py-3 font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Save batch</button>
+            <button id="seatMinus" type="button" class="min-h-12 rounded-2xl border border-amber-200/25 px-5 py-3 font-bold text-amber-100 transition hover:bg-amber-200/10">Quick -1 seat</button>
+          </div>
+        </form>
+
+        <form id="courseForm" class="glass rounded-[1.6rem] p-5 sm:p-6">
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-[.22em] text-amber-200">3. Course Manager</p>
+              <h2 class="mt-2 text-2xl font-semibold">Select, edit, add, or delete courses</h2>
+            </div>
+            <button id="newCourse" type="button" class="min-h-11 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200 transition hover:bg-white/10">New course</button>
+          </div>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <label class="block sm:col-span-2">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Select course</span>
+              <select id="courseSelect" class="field min-h-12 px-4"></select>
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Course name</span>
+              <input id="courseName" class="field min-h-12 px-4" required>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Duration</span>
+              <input id="courseDuration" class="field min-h-12 px-4" required>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Original fee</span>
+              <input id="courseOriginal" class="field min-h-12 px-4" min="0" required type="number">
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Discounted fee</span>
+              <input id="courseDiscount" class="field min-h-12 px-4" min="0" required type="number">
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="mb-2 block text-sm font-semibold text-stone-200">Note / bonus</span>
+              <textarea id="courseNote" class="field min-h-24 px-4 py-3" required></textarea>
+            </label>
+          </div>
+          <p id="courseMessage" class="mt-4 min-h-5 text-sm text-amber-100"></p>
+          <div class="mt-3 flex flex-col gap-3 sm:flex-row">
+            <button type="submit" class="min-h-12 flex-1 rounded-2xl bg-amber-200 px-5 py-3 font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Save course</button>
+            <button id="deleteCourse" type="button" class="min-h-12 rounded-2xl border border-red-300/30 px-5 py-3 font-bold text-red-100 transition hover:bg-red-300/10">Delete selected</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="glass rounded-[1.6rem] p-5 sm:p-6">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[.22em] text-amber-200">4. Photo Manager</p>
+            <h2 class="mt-2 text-2xl font-semibold">Director image URL + up to 15 gallery URLs</h2>
+          </div>
+          <button id="clearMedia" type="button" class="min-h-11 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200 transition hover:bg-white/10">Clear media</button>
+        </div>
+        <form id="mediaForm" class="mt-5">
+          <label class="block">
+            <span class="mb-2 block text-sm font-semibold text-stone-200">Director image URL</span>
+            <input id="directorUrl" class="field min-h-12 px-4" type="url" placeholder="https://example.com/director.jpg">
+          </label>
+          <div id="galleryInputs" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+          <p id="mediaMessage" class="mt-4 min-h-5 text-sm text-amber-100"></p>
+          <button type="submit" class="mt-3 min-h-12 w-full rounded-2xl bg-amber-200 px-5 py-3 font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Save photo settings</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE = {
+        log: 'gi_activity_log_v1',
+        courses: 'gi_course_catalog_v1',
+        batch: 'gi_batch_settings_v1',
+        media: 'gi_media_settings_v1'
+      };
+      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxdLlotrpl0th3ZrWcU-8kOUl4wfdH3VVp2oc1abiEcn-qtp0JB0VZp2scHAw3krK4n/exec";
+      const ALLOWED_NUMBERS = ['NTMzOTA0NzE4OA==', 'ODY4OTQwNTgyOQ=='].map(function (value) {
+        return atob(value).split('').reverse().join('');
+      });
+      const ADMIN_PIN = atob('NjIwMg==').split('').reverse().join('');
+
+      const defaultCourses = [
+        { id: 'spoken-english', name: 'Spoken English Classes', duration: '100 days', originalFee: 5000, discountedFee: 4000, note: 'Primary fluency program with daily speaking practice.' },
+        { id: 'public-speaking', name: 'Public Speaking Classes', duration: '100 days', originalFee: 25000, discountedFee: 10000, note: 'Stage confidence, body language, and presentation drills.' },
+        { id: 'grammar-advanced', name: 'Basic to Advanced English Grammar', duration: '90 days', originalFee: 6000, discountedFee: 3000, note: 'Grammar foundations through advanced usage patterns.' },
+        { id: 'legal-english', name: 'Legal English + Grammar', duration: '60 days', originalFee: 5000, discountedFee: 2500, note: 'Legal vocabulary, drafting clarity, and professional communication.' },
+        { id: 'personality-development', name: 'Personality Development Classes', duration: '100 days', originalFee: 20000, discountedFee: 10000, note: 'Confidence, grooming, communication, and interview readiness.' },
+        { id: 'business-training', name: 'Business Training Program', duration: '250 days', originalFee: 100000, discountedFee: 50000, note: 'Bonus: Spoken English + Public Speaking free.' }
+      ];
+      const defaultBatch = {
+        name: 'Premium English Growth Batch',
+        start: 'New admissions open this week',
+        timing: 'Morning and evening slots available',
+        seats: 18
+      };
+      const defaultMedia = {
+        directorImage: '',
+        galleryUrls: Array.from({ length: 15 }, function () { return ''; })
+      };
+
+      let activeCourseId = '';
+      let adminUnlocked = false;
+      let cachedLeads = [];
+      const memoryStore = {};
+
+      function $(selector, root) {
+        return (root || document).querySelector(selector);
+      }
+
+      function safeParse(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key) || memoryStore[key];
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch (error) {
+          try {
+            const raw = memoryStore[key];
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (innerError) {}
+          return fallback;
+        }
+      }
+
+      function save(key, value) {
+        const raw = JSON.stringify(value);
+        memoryStore[key] = raw;
+        try {
+          localStorage.setItem(key, raw);
+        } catch (error) {
+          console.warn('Local storage unavailable; using memory fallback.', error);
+        }
+      }
+
+      function makeId(prefix) {
+        return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function normalizeMobile(value) {
+        let digits = String(value || '').replace(/\D/g, '');
+        if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+        if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+        return digits;
+      }
+
+      function escapeHtml(value) {
+        return String(value || '').replace(/[&<>"']/g, function (char) {
+          return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+          }[char];
+        });
+      }
+
+      function logActivity(type, detail) {
+        const log = safeParse(STORAGE.log, []);
+        log.unshift({ id: makeId('log'), type: type, detail: detail, timestamp: new Date().toISOString() });
+        save(STORAGE.log, log.slice(0, 300));
+      }
+
+      function logoDataUri() {
+        return 'assets/gaurav-institute-logo.png';
+      }
+
+      function ensureDefaults() {
+        const courses = safeParse(STORAGE.courses, null);
+        if (!Array.isArray(courses) || courses.length === 0) {
+          save(STORAGE.courses, defaultCourses);
+        } else {
+          const hasSpoken = courses.some(function (course) {
+            return String(course.name || '').toLowerCase().includes('spoken english');
+          });
+          if (!hasSpoken) {
+            save(STORAGE.courses, [defaultCourses[0]].concat(courses));
+          }
+        }
+        if (!safeParse(STORAGE.batch, null)) save(STORAGE.batch, defaultBatch);
+        const media = safeParse(STORAGE.media, null);
+        if (!media || !Array.isArray(media.galleryUrls)) {
+          save(STORAGE.media, defaultMedia);
+        } else if (media.galleryUrls.length < 15) {
+          media.galleryUrls = media.galleryUrls.concat(Array.from({ length: 15 - media.galleryUrls.length }, function () { return ''; })).slice(0, 15);
+          save(STORAGE.media, media);
+        }
+        if (!Array.isArray(safeParse(STORAGE.log, []))) save(STORAGE.log, []);
+      }
+
+      function getCourses() {
+        return safeParse(STORAGE.courses, defaultCourses);
+      }
+
+      function getBatch() {
+        return Object.assign({}, defaultBatch, safeParse(STORAGE.batch, {}));
+      }
+
+      function getMedia() {
+        const media = Object.assign({}, defaultMedia, safeParse(STORAGE.media, {}));
+        media.galleryUrls = Array.isArray(media.galleryUrls) ? media.galleryUrls.slice(0, 15) : defaultMedia.galleryUrls.slice();
+        while (media.galleryUrls.length < 15) media.galleryUrls.push('');
+        return media;
+      }
+
+      function showMessage(id, text, isError) {
+        const el = $(id);
+        el.textContent = text;
+        el.classList.toggle('text-red-200', Boolean(isError));
+        el.classList.toggle('text-amber-100', !isError);
+      }
+
+      function isLoggedIn() {
+        return adminUnlocked === true;
+      }
+
+      function setLoggedIn(value) {
+        adminUnlocked = Boolean(value);
+        renderAuthState();
+      }
+
+      function renderAuthState() {
+        const loggedIn = isLoggedIn();
+        $('#loginPanel').classList.toggle('hidden', loggedIn);
+        $('#adminPanel').classList.toggle('hidden', !loggedIn);
+        $('#logoutButton').classList.toggle('hidden', !loggedIn);
+        if (loggedIn) renderAdmin();
+      }
+
+      async function googleScriptRequest(payload) {
+        const url = String(GOOGLE_SCRIPT_URL || '').trim();
+        if (!url) {
+          throw new Error('Google Apps Script URL is not configured.');
+        }
+
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error('Google Sheet request failed.');
+        }
+
+        const data = await response.json();
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || 'Google Sheet request failed.');
+        }
+        return data;
+      }
+
+      async function loadLeadsFromSheet() {
+        const response = await googleScriptRequest({ action: 'list' });
+        cachedLeads = Array.isArray(response.leads) ? response.leads : [];
+        return cachedLeads;
+      }
+
+      function renderStats() {
+        $('#statLeads').textContent = String(cachedLeads.length);
+        $('#statCourses').textContent = String(getCourses().length);
+        $('#statSeats').textContent = String(getBatch().seats);
+      }
+
+      function renderLeads() {
+        const leads = cachedLeads;
+        const body = $('#leadsBody');
+        body.innerHTML = '';
+        if (!leads.length) {
+          body.innerHTML = '<tr><td colspan="5" class="text-center text-stone-400">No leads saved yet.</td></tr>';
+          return;
+        }
+        leads.forEach(function (lead) {
+          const tr = document.createElement('tr');
+          tr.className = 'text-sm text-stone-200';
+          tr.innerHTML =
+            '<td>' + escapeHtml(new Date(lead.timestamp).toLocaleString()) + '</td>' +
+            '<td>' + escapeHtml(lead.type || 'Lead') + '</td>' +
+            '<td class="font-semibold text-cream">' + escapeHtml(lead.name) + '</td>' +
+            '<td>' + escapeHtml(lead.mobile) + '</td>' +
+            '<td>' + escapeHtml(lead.course) + '</td>';
+          body.appendChild(tr);
+        });
+      }
+
+      function renderBatchForm() {
+        const batch = getBatch();
+        $('#batchName').value = batch.name;
+        $('#batchStart').value = batch.start;
+        $('#batchTiming').value = batch.timing;
+        $('#batchSeats').value = Number(batch.seats || 0);
+      }
+
+      function renderCourseSelect() {
+        const courses = getCourses();
+        const select = $('#courseSelect');
+        if (!activeCourseId && courses[0]) activeCourseId = courses[0].id;
+        select.innerHTML = courses.map(function (course) {
+          return '<option value="' + escapeHtml(course.id) + '">' + escapeHtml(course.name) + '</option>';
+        }).join('');
+        select.value = activeCourseId;
+        renderCourseForm();
+      }
+
+      function renderCourseForm() {
+        const courses = getCourses();
+        const course = courses.find(function (item) { return item.id === activeCourseId; }) || courses[0];
+        if (!course) return;
+        activeCourseId = course.id;
+        $('#courseSelect').value = course.id;
+        $('#courseName').value = course.name || '';
+        $('#courseDuration').value = course.duration || '';
+        $('#courseOriginal').value = Number(course.originalFee || 0);
+        $('#courseDiscount').value = Number(course.discountedFee || 0);
+        $('#courseNote').value = course.note || '';
+        const isSpoken = String(course.name || '').toLowerCase().includes('spoken english');
+        $('#deleteCourse').disabled = isSpoken;
+        $('#deleteCourse').classList.toggle('opacity-45', isSpoken);
+        $('#deleteCourse').title = isSpoken ? 'Spoken English is required by the public site migration.' : '';
+      }
+
+      function renderMediaForm() {
+        const media = getMedia();
+        $('#directorUrl').value = media.directorImage || '';
+        const box = $('#galleryInputs');
+        box.innerHTML = '';
+        media.galleryUrls.forEach(function (url, index) {
+          const label = document.createElement('label');
+          label.className = 'block';
+          label.innerHTML = '<span class="mb-2 block text-sm font-semibold text-stone-200">Gallery URL ' + String(index + 1).padStart(2, '0') + '</span><input class="field gallery-url min-h-12 px-4" type="url" placeholder="https://example.com/photo-' + (index + 1) + '.jpg" value="' + escapeHtml(url) + '">';
+          box.appendChild(label);
+        });
+      }
+
+      async function renderAdmin() {
+        $('#statLeads').textContent = '...';
+        $('#leadsBody').innerHTML = '<tr><td colspan="5" class="text-center text-stone-400">Loading leads from Google Sheet...</td></tr>';
+        let loadError = null;
+        try {
+          await loadLeadsFromSheet();
+        } catch (error) {
+          cachedLeads = [];
+          loadError = error;
+        }
+        renderStats();
+        if (loadError) {
+          $('#leadsBody').innerHTML = '<tr><td colspan="5" class="text-center text-red-300">' + escapeHtml(loadError.message || 'Could not load Google Sheet leads.') + '</td></tr>';
+        } else {
+          renderLeads();
+        }
+        renderBatchForm();
+        renderCourseSelect();
+        renderMediaForm();
+      }
+
+      function setupLogin() {
+        $('#loginForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          const mobile = normalizeMobile($('#loginMobile').value);
+          const pin = $('#loginPin').value.trim();
+          if (!ALLOWED_NUMBERS.includes(mobile) || pin !== ADMIN_PIN) {
+            showMessage('#loginMessage', 'Invalid mobile number or PIN.', true);
+            logActivity('admin-login-failed', mobile || 'unknown');
+            return;
+          }
+          logActivity('admin-login', mobile + ' logged in');
+          setLoggedIn(true);
+        });
+        $('#logoutButton').addEventListener('click', function () {
+          logActivity('admin-logout', 'Admin logged out');
+          setLoggedIn(false);
+        });
+      }
+
+      function setupLeads() {
+        $('#downloadCsv').addEventListener('click', async function () {
+          const button = $('#downloadCsv');
+          button.disabled = true;
+          const oldText = button.textContent;
+          button.textContent = 'Loading Sheet...';
+          try {
+            await loadLeadsFromSheet();
+          } catch (error) {
+            $('#leadsBody').innerHTML = '<tr><td colspan="5" class="text-center text-red-300">' + escapeHtml(error.message || 'Could not load Google Sheet leads.') + '</td></tr>';
+            button.disabled = false;
+            button.textContent = oldText;
+            return;
+          }
+          const leads = cachedLeads;
+          const headers = ['Timestamp', 'Lead Type', 'Student Name', 'Phone', 'Course'];
+          const rows = leads.map(function (lead) {
+            return [
+              lead.timestamp || '',
+              lead.type || lead.leadType || '',
+              lead.name || lead.studentName || '',
+              lead.mobile || lead.phone || '',
+              lead.course || ''
+            ];
+          });
+          const csv = [headers].concat(rows).map(function (row) {
+            return row.map(function (cell) {
+              return '"' + String(cell).replace(/"/g, '""') + '"';
+            }).join(',');
+          }).join('\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const anchor = document.createElement('a');
+          anchor.href = url;
+          anchor.download = 'gaurav-institute-leads.csv';
+          document.body.appendChild(anchor);
+          anchor.click();
+          anchor.remove();
+          URL.revokeObjectURL(url);
+          logActivity('csv-download', 'Leads CSV downloaded');
+          button.disabled = false;
+          button.textContent = oldText;
+        });
+      }
+
+      function setupBatch() {
+        $('#batchForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          const seats = Math.max(0, Number($('#batchSeats').value || 0));
+          save(STORAGE.batch, {
+            name: $('#batchName').value.trim(),
+            start: $('#batchStart').value.trim(),
+            timing: $('#batchTiming').value.trim(),
+            seats: seats
+          });
+          logActivity('batch-save', 'Batch settings updated');
+          showMessage('#batchMessage', 'Batch settings saved. Refresh the public page to see changes.', false);
+          renderStats();
+        });
+        $('#seatMinus').addEventListener('click', function () {
+          const batch = getBatch();
+          batch.seats = Math.max(0, Number(batch.seats || 0) - 1);
+          save(STORAGE.batch, batch);
+          logActivity('seat-minus', 'One seat removed');
+          renderBatchForm();
+          renderStats();
+          showMessage('#batchMessage', 'Seat count reduced by 1.', false);
+        });
+      }
+
+      function setupCourses() {
+        $('#courseSelect').addEventListener('change', function () {
+          activeCourseId = $('#courseSelect').value;
+          renderCourseForm();
+        });
+        $('#newCourse').addEventListener('click', function () {
+          activeCourseId = '';
+          $('#courseSelect').value = '';
+          $('#courseName').value = '';
+          $('#courseDuration').value = '';
+          $('#courseOriginal').value = '';
+          $('#courseDiscount').value = '';
+          $('#courseNote').value = '';
+          $('#deleteCourse').disabled = true;
+          $('#deleteCourse').classList.add('opacity-45');
+          showMessage('#courseMessage', 'Fill the fields and save to add a new course.', false);
+        });
+        $('#courseForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          const name = $('#courseName').value.trim();
+          const duration = $('#courseDuration').value.trim();
+          const originalFee = Math.max(0, Number($('#courseOriginal').value || 0));
+          const discountedFee = Math.max(0, Number($('#courseDiscount').value || 0));
+          const note = $('#courseNote').value.trim();
+          if (!name || !duration || !note) {
+            showMessage('#courseMessage', 'Name, duration, and note are required.', true);
+            return;
+          }
+          if (discountedFee > originalFee) {
+            showMessage('#courseMessage', 'Discounted fee should not be greater than original fee.', true);
+            return;
+          }
+          const courses = getCourses();
+          if (activeCourseId) {
+            const index = courses.findIndex(function (course) { return course.id === activeCourseId; });
+            if (index >= 0) {
+              courses[index] = Object.assign({}, courses[index], { name: name, duration: duration, originalFee: originalFee, discountedFee: discountedFee, note: note });
+            }
+          } else {
+            activeCourseId = makeId('course');
+            courses.push({ id: activeCourseId, name: name, duration: duration, originalFee: originalFee, discountedFee: discountedFee, note: note });
+          }
+          save(STORAGE.courses, courses);
+          logActivity('course-save', name + ' saved');
+          showMessage('#courseMessage', 'Course saved. Refresh the public page to see changes.', false);
+          renderStats();
+          renderCourseSelect();
+        });
+        $('#deleteCourse').addEventListener('click', function () {
+          const courses = getCourses();
+          const course = courses.find(function (item) { return item.id === activeCourseId; });
+          if (!course) return;
+          if (String(course.name || '').toLowerCase().includes('spoken english')) {
+            showMessage('#courseMessage', 'Spoken English is required and cannot be deleted.', true);
+            return;
+          }
+          const next = courses.filter(function (item) { return item.id !== activeCourseId; });
+          save(STORAGE.courses, next);
+          logActivity('course-delete', course.name + ' deleted');
+          activeCourseId = next[0] ? next[0].id : '';
+          showMessage('#courseMessage', 'Course deleted.', false);
+          renderStats();
+          renderCourseSelect();
+        });
+      }
+
+      function setupMedia() {
+        $('#mediaForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          const urls = Array.from(document.querySelectorAll('.gallery-url')).map(function (input) {
+            return input.value.trim();
+          }).slice(0, 15);
+          while (urls.length < 15) urls.push('');
+          save(STORAGE.media, {
+            directorImage: $('#directorUrl').value.trim(),
+            galleryUrls: urls
+          });
+          logActivity('media-save', 'Photo manager updated');
+          showMessage('#mediaMessage', 'Photo settings saved. Refresh the public page to see changes.', false);
+        });
+        $('#clearMedia').addEventListener('click', function () {
+          save(STORAGE.media, defaultMedia);
+          logActivity('media-clear', 'Media URLs cleared');
+          renderMediaForm();
+          showMessage('#mediaMessage', 'Media URLs cleared.', false);
+        });
+      }
+
+      function init() {
+        ensureDefaults();
+        $('#adminLogo').src = logoDataUri();
+        setupLogin();
+        setupLeads();
+        setupBatch();
+        setupCourses();
+        setupMedia();
+        renderAuthState();
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
