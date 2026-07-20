@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
   <title>GAURAV INSTITUTE BILASPUR (C.G.)</title>
   <script>
     tailwind = {
@@ -834,10 +834,11 @@
         courses: 'gi_course_catalog_v1',
         batch: 'gi_batch_settings_v1',
         media: 'gi_media_settings_v1',
-        unlock: 'gi_site_unlock_v1'
+        unlock: 'gi_site_unlock_v1',
+        deviceAccessLog: 'gi_device_access_log_v1'
       };
 
-      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxdLlotrpl0th3ZrWcU-8kOUl4wfdH3VVp2oc1abiEcn-qtp0JB0VZp2scHAw3krK4n/exec";
+      const API_URL = '/api/enquiries';
       const ADMIN_WHATSAPP = '918817409335';
       const SECOND_WHATSAPP = '919285049868';
       const RUPEE = '\u20b9';
@@ -1003,42 +1004,76 @@
         save(STORAGE.log, log.slice(0, 300));
       }
 
-      async function googleScriptRequest(payload) {
-        const url = String(GOOGLE_SCRIPT_URL || '').trim();
+      function saveDeviceAccess(access) {
+        const records = safeParse(STORAGE.deviceAccessLog, []);
+        records.unshift(access);
+        // This copy stays on the current browser/device. The server copy is
+        // created separately so an administrator can download all records.
+        save(STORAGE.deviceAccessLog, records.slice(0, 500));
+      }
+
+      async function apiRequest(payload) {
+        const url = String(API_URL || '').trim();
         if (!url) {
-          throw new Error('Google Apps Script URL is not configured.');
+          throw new Error('Enquiry API is not configured.');
+        }
+
+        function readApiJson(response) {
+          return response.text().then(function (text) {
+            try {
+              return text ? JSON.parse(text) : {};
+            } catch (error) {
+              throw new Error('Enquiry API did not return JSON.');
+            }
+          });
         }
 
         const response = await fetch(url, {
           method: 'POST',
           headers: {
-            'Content-Type': 'text/plain;charset=utf-8'
+            'Content-Type': 'application/json'
           },
+          cache: 'no-store',
           body: JSON.stringify(payload)
         });
 
+        const data = await readApiJson(response);
         if (!response.ok) {
-          throw new Error('Google Sheet request failed.');
+          throw new Error((data && data.error) || 'Could not save enquiry.');
         }
-
-        const data = await response.json();
         if (!data || !data.ok) {
-          throw new Error((data && data.error) || 'Google Sheet request failed.');
+          throw new Error((data && data.error) || 'Could not save enquiry.');
         }
         return data;
       }
 
-      function saveLeadToGoogleSheet(lead) {
-        return googleScriptRequest({
-          action: 'submit',
-          timestamp: lead.timestamp,
-          type: lead.type,
-          name: lead.name,
-          phone: lead.mobile,
-          course: lead.course
+      function saveLeadToServer(lead) {
+        return apiRequest({
+          action: 'create',
+          lead: {
+            timestamp: lead.timestamp,
+            type: lead.type,
+            name: lead.name,
+            phone: lead.mobile,
+            course: lead.course,
+            source: lead.source || 'website',
+            page: window.location.href,
+            userAgent: navigator.userAgent || ''
+          }
         }).then(function (response) {
-          logActivity('lead', (lead.type || 'Lead') + ' saved to Google Sheet for ' + lead.name);
+          logActivity('lead', (lead.type || 'Lead') + ' saved on server for ' + lead.name);
           return response;
+        });
+      }
+
+      function saveSiteAccessToServer(access) {
+        return saveLeadToServer({
+          timestamp: access.timestamp,
+          type: 'Site Access',
+          name: access.name,
+          mobile: access.mobile,
+          course: '',
+          source: 'entry-gate'
         });
       }
 
@@ -1250,10 +1285,10 @@
 
         try {
           if (submitButton) submitButton.disabled = true;
-          showMessage(messageEl, 'Saving to Google Sheet...', false);
-          await saveLeadToGoogleSheet(lead);
+          showMessage(messageEl, 'Saving enquiry...', false);
+          await saveLeadToServer(lead);
           const whatsAppMessage = (isDemo ? 'Demo class booking' : 'Course inquiry') + '\nName: ' + name + '\nMobile: ' + mobile + '\nCourse: ' + course + '\nTime: ' + new Date(lead.timestamp).toLocaleString();
-          showMessage(messageEl, isDemo ? 'Demo saved to Google Sheet. Opening WhatsApp app...' : 'Inquiry saved to Google Sheet. Opening WhatsApp app...', false);
+          showMessage(messageEl, isDemo ? 'Demo saved. Opening WhatsApp app...' : 'Inquiry saved. Opening WhatsApp app...', false);
           if (isDemo) {
             $('#demoForm').reset();
             populateCourseSelects();
@@ -1264,7 +1299,7 @@
             openWhatsAppChat(ADMIN_WHATSAPP, whatsAppMessage);
           }, 500);
         } catch (error) {
-          showMessage(messageEl, error.message || 'Could not save to Google Sheet. Please try again.', true);
+          showMessage(messageEl, error.message || 'Could not save enquiry. Please try again.', true);
         } finally {
           if (submitButton) submitButton.disabled = false;
         }
@@ -1301,7 +1336,7 @@
       }
 
       function setupGate() {
-        $('#gateForm').addEventListener('submit', function (event) {
+        $('#gateForm').addEventListener('submit', async function (event) {
           event.preventDefault();
           const name = $('#gateName').value.trim();
           const mobile = normalizeMobile($('#gateMobile').value);
@@ -1314,9 +1349,24 @@
             showMessage(message, 'Please enter a valid 10 digit mobile number.', true);
             return;
           }
-          save(STORAGE.unlock, { unlocked: true, name: name, mobile: mobile, at: new Date().toISOString() });
+          const access = {
+            id: makeId('access'),
+            name: name,
+            mobile: mobile,
+            timestamp: new Date().toISOString()
+          };
+          save(STORAGE.unlock, { unlocked: true, name: name, mobile: mobile, at: access.timestamp });
+          saveDeviceAccess(access);
           logActivity('unlock', name + ' unlocked the website');
-          showMessage(message, 'Opening the website...', false);
+          showMessage(message, 'Saved on this device. Saving secure backup...', false);
+          try {
+            await saveSiteAccessToServer(access);
+            showMessage(message, 'Saved. Opening the website...', false);
+          } catch (error) {
+            // The local record was already saved, so a temporary network issue
+            // must not stop a visitor from entering the website.
+            showMessage(message, 'Saved on this device. Online backup will need a retry.', false);
+          }
           setTimeout(hideGate, 350);
         });
       }

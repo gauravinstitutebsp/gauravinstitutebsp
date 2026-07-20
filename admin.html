@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
   <title>Admin | GAURAV INSTITUTE BILASPUR (C.G.)</title>
   <script>
     tailwind = {
@@ -326,7 +326,7 @@
     <section id="adminPanel" class="hidden space-y-6">
       <div class="grid gap-4 md:grid-cols-4">
         <div class="glass rounded-2xl p-5">
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-stone-400">Leads</p>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-stone-400">Records</p>
           <p id="statLeads" class="mt-2 text-3xl font-semibold text-amber-100">0</p>
         </div>
         <div class="glass rounded-2xl p-5">
@@ -346,10 +346,10 @@
       <section class="glass rounded-[1.6rem] p-5 sm:p-6">
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <p class="text-sm font-bold uppercase tracking-[.22em] text-amber-200">1. Leads table</p>
-            <h2 class="mt-2 text-2xl font-semibold">Saved inquiries and demo bookings</h2>
+            <p class="text-sm font-bold uppercase tracking-[.22em] text-amber-200">1. Records table</p>
+            <h2 class="mt-2 text-2xl font-semibold">Recent website entries, inquiries, and demo bookings</h2>
           </div>
-          <button id="downloadCsv" type="button" class="min-h-11 rounded-full bg-amber-200 px-5 py-2.5 text-sm font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Download Leads CSV</button>
+          <button id="downloadCsv" type="button" class="min-h-11 rounded-full bg-amber-200 px-5 py-2.5 text-sm font-bold text-charcoal shadow-copper transition hover:scale-[1.01]">Download All Records CSV</button>
         </div>
         <div class="mt-5 overflow-x-auto rounded-2xl border border-white/10">
           <table class="min-w-full bg-black/16">
@@ -467,13 +467,10 @@
         log: 'gi_activity_log_v1',
         courses: 'gi_course_catalog_v1',
         batch: 'gi_batch_settings_v1',
-        media: 'gi_media_settings_v1'
+        media: 'gi_media_settings_v1',
+        adminSession: 'gi_admin_session_v1'
       };
-      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxdLlotrpl0th3ZrWcU-8kOUl4wfdH3VVp2oc1abiEcn-qtp0JB0VZp2scHAw3krK4n/exec";
-      const ALLOWED_NUMBERS = ['NTMzOTA0NzE4OA==', 'ODY4OTQwNTgyOQ=='].map(function (value) {
-        return atob(value).split('').reverse().join('');
-      });
-      const ADMIN_PIN = atob('NjIwMg==').split('').reverse().join('');
+      const API_URL = '/api/enquiries';
 
       const defaultCourses = [
         { id: 'spoken-english', name: 'Spoken English Classes', duration: '100 days', originalFee: 5000, discountedFee: 4000, note: 'Primary fluency program with daily speaking practice.' },
@@ -497,6 +494,8 @@
       let activeCourseId = '';
       let adminUnlocked = false;
       let cachedLeads = [];
+      let totalRecords = 0;
+      let adminToken = '';
       const memoryStore = {};
 
       function $(selector, root) {
@@ -525,6 +524,29 @@
         } catch (error) {
           console.warn('Local storage unavailable; using memory fallback.', error);
         }
+      }
+
+      function readAdminToken() {
+        try {
+          return sessionStorage.getItem(STORAGE.adminSession) || '';
+        } catch (error) {
+          return adminToken || '';
+        }
+      }
+
+      function saveAdminToken(token) {
+        adminToken = String(token || '');
+        try {
+          if (adminToken) {
+            sessionStorage.setItem(STORAGE.adminSession, adminToken);
+          } else {
+            sessionStorage.removeItem(STORAGE.adminSession);
+          }
+        } catch (error) {}
+      }
+
+      function clearAdminToken() {
+        saveAdminToken('');
       }
 
       function makeId(prefix) {
@@ -606,10 +628,11 @@
       }
 
       function isLoggedIn() {
-        return adminUnlocked === true;
+        return adminUnlocked === true && Boolean(adminToken);
       }
 
       function setLoggedIn(value) {
+        if (!value) clearAdminToken();
         adminUnlocked = Boolean(value);
         renderAuthState();
       }
@@ -622,39 +645,102 @@
         if (loggedIn) renderAdmin();
       }
 
-      async function googleScriptRequest(payload) {
-        const url = String(GOOGLE_SCRIPT_URL || '').trim();
+      async function apiRequest(payload) {
+        const url = String(API_URL || '').trim();
         if (!url) {
-          throw new Error('Google Apps Script URL is not configured.');
+          throw new Error('Enquiry API is not configured.');
+        }
+        const method = payload && payload.method ? payload.method : 'GET';
+        const body = Object.assign({}, payload || {});
+        delete body.method;
+
+        async function readApiJson(response) {
+          const text = await response.text();
+          try {
+            return text ? JSON.parse(text) : {};
+          } catch (error) {
+            throw new Error('Enquiry API did not return JSON.');
+          }
         }
 
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8'
-          },
-          body: JSON.stringify(payload)
-        });
+        const headers = {};
+        if (adminToken) {
+          headers.Authorization = 'Bearer ' + adminToken;
+        }
 
+        const request = {
+          method: method,
+          headers: headers,
+          cache: 'no-store'
+        };
+
+        if (method !== 'GET') {
+          headers['Content-Type'] = 'application/json';
+          request.body = JSON.stringify(body);
+        }
+
+        const response = await fetch(url, request);
+        const data = await readApiJson(response);
         if (!response.ok) {
-          throw new Error('Google Sheet request failed.');
+          const error = new Error((data && data.error) || 'Enquiry API request failed.');
+          error.status = response.status;
+          if (response.status === 401 && body.action !== 'login') {
+            setLoggedIn(false);
+          }
+          throw error;
         }
-
-        const data = await response.json();
         if (!data || !data.ok) {
-          throw new Error((data && data.error) || 'Google Sheet request failed.');
+          const error = new Error((data && data.error) || 'Enquiry API request failed.');
+          error.status = response.status;
+          throw error;
         }
         return data;
       }
 
-      async function loadLeadsFromSheet() {
-        const response = await googleScriptRequest({ action: 'list' });
+      async function loadLeadsFromServer() {
+        const response = await apiRequest({ method: 'GET' });
         cachedLeads = Array.isArray(response.leads) ? response.leads : [];
+        totalRecords = Number.isFinite(Number(response.total)) ? Number(response.total) : cachedLeads.length;
         return cachedLeads;
       }
 
+      async function downloadCsvFromServer() {
+        const headers = {};
+        if (adminToken) {
+          headers.Authorization = 'Bearer ' + adminToken;
+        }
+
+        const response = await fetch(API_URL + '?format=csv', {
+          method: 'GET',
+          headers: headers,
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          let message = 'Could not download CSV.';
+          try {
+            const data = await response.json();
+            message = (data && data.error) || message;
+          } catch (error) {}
+          if (response.status === 401) {
+            setLoggedIn(false);
+          }
+          throw new Error(message);
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = 'gaurav-institute-records.csv';
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        URL.revokeObjectURL(url);
+      }
+
       function renderStats() {
-        $('#statLeads').textContent = String(cachedLeads.length);
+        $('#statLeads').textContent = String(totalRecords);
         $('#statCourses').textContent = String(getCourses().length);
         $('#statSeats').textContent = String(getBatch().seats);
       }
@@ -664,7 +750,7 @@
         const body = $('#leadsBody');
         body.innerHTML = '';
         if (!leads.length) {
-          body.innerHTML = '<tr><td colspan="5" class="text-center text-stone-400">No leads saved yet.</td></tr>';
+          body.innerHTML = '<tr><td colspan="5" class="text-center text-stone-400">No records saved yet.</td></tr>';
           return;
         }
         leads.forEach(function (lead) {
@@ -674,7 +760,7 @@
             '<td>' + escapeHtml(new Date(lead.timestamp).toLocaleString()) + '</td>' +
             '<td>' + escapeHtml(lead.type || 'Lead') + '</td>' +
             '<td class="font-semibold text-cream">' + escapeHtml(lead.name) + '</td>' +
-            '<td>' + escapeHtml(lead.mobile) + '</td>' +
+            '<td>' + escapeHtml(lead.mobile || lead.phone) + '</td>' +
             '<td>' + escapeHtml(lead.course) + '</td>';
           body.appendChild(tr);
         });
@@ -731,17 +817,17 @@
 
       async function renderAdmin() {
         $('#statLeads').textContent = '...';
-        $('#leadsBody').innerHTML = '<tr><td colspan="5" class="text-center text-stone-400">Loading leads from Google Sheet...</td></tr>';
+        $('#leadsBody').innerHTML = '<tr><td colspan="5" class="text-center text-stone-400">Loading enquiries from server...</td></tr>';
         let loadError = null;
         try {
-          await loadLeadsFromSheet();
+          await loadLeadsFromServer();
         } catch (error) {
           cachedLeads = [];
           loadError = error;
         }
         renderStats();
         if (loadError) {
-          $('#leadsBody').innerHTML = '<tr><td colspan="5" class="text-center text-red-300">' + escapeHtml(loadError.message || 'Could not load Google Sheet leads.') + '</td></tr>';
+          $('#leadsBody').innerHTML = '<tr><td colspan="5" class="text-center text-red-300">' + escapeHtml(loadError.message || 'Could not load enquiries.') + '</td></tr>';
         } else {
           renderLeads();
         }
@@ -751,17 +837,37 @@
       }
 
       function setupLogin() {
-        $('#loginForm').addEventListener('submit', function (event) {
+        $('#loginForm').addEventListener('submit', async function (event) {
           event.preventDefault();
+          const form = $('#loginForm');
+          const button = form.querySelector('button[type="submit"]');
           const mobile = normalizeMobile($('#loginMobile').value);
           const pin = $('#loginPin').value.trim();
-          if (!ALLOWED_NUMBERS.includes(mobile) || pin !== ADMIN_PIN) {
-            showMessage('#loginMessage', 'Invalid mobile number or PIN.', true);
+
+          try {
+            button.disabled = true;
+            showMessage('#loginMessage', 'Checking access...', false);
+            const response = await apiRequest({
+              method: 'POST',
+              action: 'login',
+              mobile: mobile,
+              pin: pin
+            });
+
+            if (!response.token) {
+              throw new Error('Admin session was not returned.');
+            }
+
+            saveAdminToken(response.token);
+            logActivity('admin-login', mobile + ' logged in');
+            showMessage('#loginMessage', '', false);
+            setLoggedIn(true);
+          } catch (error) {
+            showMessage('#loginMessage', error.message || 'Invalid mobile number or PIN.', true);
             logActivity('admin-login-failed', mobile || 'unknown');
-            return;
+          } finally {
+            button.disabled = false;
           }
-          logActivity('admin-login', mobile + ' logged in');
-          setLoggedIn(true);
         });
         $('#logoutButton').addEventListener('click', function () {
           logActivity('admin-logout', 'Admin logged out');
@@ -774,43 +880,19 @@
           const button = $('#downloadCsv');
           button.disabled = true;
           const oldText = button.textContent;
-          button.textContent = 'Loading Sheet...';
+          button.textContent = 'Downloading CSV...';
           try {
-            await loadLeadsFromSheet();
+            await downloadCsvFromServer();
+            await loadLeadsFromServer();
+            renderStats();
+            renderLeads();
+            logActivity('csv-download', 'Leads CSV downloaded');
           } catch (error) {
-            $('#leadsBody').innerHTML = '<tr><td colspan="5" class="text-center text-red-300">' + escapeHtml(error.message || 'Could not load Google Sheet leads.') + '</td></tr>';
+            $('#leadsBody').innerHTML = '<tr><td colspan="5" class="text-center text-red-300">' + escapeHtml(error.message || 'Could not load enquiries.') + '</td></tr>';
+          } finally {
             button.disabled = false;
             button.textContent = oldText;
-            return;
           }
-          const leads = cachedLeads;
-          const headers = ['Timestamp', 'Lead Type', 'Student Name', 'Phone', 'Course'];
-          const rows = leads.map(function (lead) {
-            return [
-              lead.timestamp || '',
-              lead.type || lead.leadType || '',
-              lead.name || lead.studentName || '',
-              lead.mobile || lead.phone || '',
-              lead.course || ''
-            ];
-          });
-          const csv = [headers].concat(rows).map(function (row) {
-            return row.map(function (cell) {
-              return '"' + String(cell).replace(/"/g, '""') + '"';
-            }).join(',');
-          }).join('\n');
-          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const anchor = document.createElement('a');
-          anchor.href = url;
-          anchor.download = 'gaurav-institute-leads.csv';
-          document.body.appendChild(anchor);
-          anchor.click();
-          anchor.remove();
-          URL.revokeObjectURL(url);
-          logActivity('csv-download', 'Leads CSV downloaded');
-          button.disabled = false;
-          button.textContent = oldText;
         });
       }
 
@@ -929,6 +1011,8 @@
 
       function init() {
         ensureDefaults();
+        adminToken = readAdminToken();
+        adminUnlocked = Boolean(adminToken);
         $('#adminLogo').src = logoDataUri();
         setupLogin();
         setupLeads();

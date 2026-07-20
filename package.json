@@ -1,0 +1,13 @@
+{
+  "name": "gaurav-institute-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vercel": "^44.7.3"
+  }
+}
